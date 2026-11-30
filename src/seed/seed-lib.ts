@@ -6,6 +6,8 @@ import { readFileSync } from 'fs';
 import * as path from 'path';
 import { cleanHtml } from '../common/sanitize';
 
+/** Mật khẩu mặc định của superadmin khi chạy dev/test (không production). Tài khoản buộc đổi mật khẩu ở lần đăng nhập đầu. */
+const DEV_DEFAULT_ADMIN_PASSWORD = '123456';
 const dataDir = path.resolve(process.env.SEED_DATA_DIR ?? path.join(__dirname, '../../seed-data'));
 const load = <T = any>(n: string): T => JSON.parse(readFileSync(path.join(dataDir, `${n}.json`), 'utf8'));
 
@@ -98,11 +100,11 @@ export async function runSeed(prisma: PrismaClient, log: (m: string) => void = c
     let generated = false;
     if (!password) {
       if (process.env.NODE_ENV === 'production') throw new Error('Thiếu SEED_ADMIN_PASSWORD khi khởi tạo trên môi trường production');
-      password = `Tmp-${randomBytes(9).toString('base64url')}1aA`;
+      password = DEV_DEFAULT_ADMIN_PASSWORD;
       generated = true;
     }
     await prisma.adminUser.create({ data: { username, fullName: 'Quản trị hệ thống', role: 'SUPER_ADMIN', passwordHash: await argon2.hash(password), mustChangePassword: true } });
-    log(`Đã tạo tài khoản quản trị "${username}"${generated ? ` với mật khẩu tạm (chỉ hiện một lần): ${password}` : ' (mật khẩu lấy từ SEED_ADMIN_PASSWORD)'} — buộc đổi mật khẩu khi đăng nhập lần đầu.`);
+    log(`Đã tạo tài khoản quản trị "${username}"${generated ? ` với mật khẩu mặc định ${password} (chỉ cho dev)` : ' (mật khẩu lấy từ SEED_ADMIN_PASSWORD)'} — buộc đổi mật khẩu khi đăng nhập lần đầu.`);
   }
   log('Seed hoàn tất.');
 }

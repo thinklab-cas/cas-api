@@ -8,7 +8,7 @@ npm install                 # build shared/ tự động
 npm run dev:db              # PostgreSQL nhúng :54329 (giữ cửa sổ mở)
 cp .env.example .env        # sửa nếu cần (ZALO_MOCK=true để thử Mini App ngoài Zalo)
 npx prisma migrate deploy
-SEED_ADMIN_PASSWORD='Mat-khau-tam-1aA' npm run seed   # tạo superadmin + dữ liệu mẫu (chạy lại an toàn)
+npm run seed                # tạo superadmin/123456 (chỉ dev, buộc đổi ở lần đăng nhập đầu) + dữ liệu mẫu; chạy lại an toàn
 npm run seed:images         # (tùy chọn) áp ảnh demo cho banner/tin mẫu
 npm run dev                 # http://localhost:3000/api/docs
 ```
