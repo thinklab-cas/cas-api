@@ -1,0 +1,90 @@
+[
+  {
+    "category": "Cư trú",
+    "icon": "home",
+    "faqs": [
+      {
+        "q": "Đăng ký thường trú cần chuẩn bị những gì?",
+        "a": "<p>Thành phần hồ sơ phụ thuộc vào từng trường hợp (nhà thuộc sở hữu của mình, ở nhờ, thuê…). Cách thuận tiện nhất là nộp hồ sơ trực tuyến trong mục <strong>Dịch vụ hành chính</strong> › Đăng ký thường trú.</p><p>Nếu cần hướng dẫn trực tiếp, bạn mang theo căn cước/CCCD đến trụ sở Công an trong giờ làm việc. <em>[Đơn vị rà soát và bổ sung nội dung cụ thể]</em></p>"
+      },
+      {
+        "q": "Đăng ký tạm trú, khai báo tạm vắng làm ở đâu?",
+        "a": "<p>Bạn có thể thực hiện trực tuyến trên Cổng dịch vụ công — xem mục <strong>Dịch vụ hành chính</strong> (Đăng ký tạm trú, Khai báo tạm vắng).</p><p>Có thể đến trực tiếp trụ sở Công an trong giờ làm việc để được hướng dẫn. <em>[Đơn vị rà soát]</em></p>"
+      },
+      {
+        "q": "Tách hộ cần làm gì?",
+        "a": "<p>Thủ tục Tách hộ có thể khai báo qua Cổng dịch vụ công quốc gia. Xem mục <strong>Dịch vụ hành chính</strong> › Tách hộ. <em>[Đơn vị rà soát]</em></p>"
+      }
+    ]
+  },
+  {
+    "category": "Căn cước & VNeID",
+    "icon": "id-card",
+    "faqs": [
+      {
+        "q": "Tài khoản định danh điện tử VNeID dùng để làm gì?",
+        "a": "<p>Tài khoản định danh điện tử giúp bạn dùng giấy tờ điện tử và thực hiện nhiều dịch vụ công trực tuyến thuận tiện hơn. Hãy tải ứng dụng từ kho ứng dụng chính thức và làm theo hướng dẫn.</p><p>Cần hỗ trợ kích hoạt, hãy đến trụ sở Công an hoặc gọi trực ban. <em>[Đơn vị rà soát]</em></p>"
+      },
+      {
+        "q": "Mất căn cước/CCCD phải làm gì?",
+        "a": "<p>Bạn cần liên hệ cơ quan Công an có thẩm quyền để được hướng dẫn thủ tục cấp lại. Gọi trực ban hoặc đến trụ sở trong giờ làm việc để được hỗ trợ. <em>[Đơn vị rà soát]</em></p>"
+      }
+    ]
+  },
+  {
+    "category": "Tố giác & phản ánh",
+    "icon": "siren",
+    "faqs": [
+      {
+        "q": "Tôi muốn tố giác tội phạm thì làm thế nào?",
+        "a": "<p>Trường hợp khẩn cấp, hãy gọi ngay <strong>113</strong> hoặc số trực ban 24/24 của đơn vị (hiển thị trên trang chủ).</p><p>Trường hợp không khẩn cấp, bạn có thể gửi phản ánh ngay trong ứng dụng ở mục <strong>Phản ánh góp ý</strong>, có thể kèm ảnh và chọn gửi ẩn danh.</p>"
+      },
+      {
+        "q": "Phản ánh của tôi được xử lý thế nào?",
+        "a": "<p>Sau khi gửi, bạn nhận một mã phản ánh. Cán bộ sẽ tiếp nhận, xử lý và trả lời; bạn xem trạng thái và nội dung trả lời trong <strong>Cá nhân › Phản ánh đã gửi</strong>.</p>"
+      }
+    ]
+  },
+  {
+    "category": "Phòng cháy chữa cháy",
+    "icon": "flame",
+    "faqs": [
+      {
+        "q": "Khi xảy ra cháy tôi gọi số nào?",
+        "a": "<p>Gọi ngay <strong>114</strong> (Cảnh sát PCCC & CNCH). Báo rõ địa chỉ, nơi cháy và tình trạng. Đồng thời hô hoán, ngắt nguồn điện nếu an toàn và thoát ra ngoài theo lối thoát nạn.</p>"
+      },
+      {
+        "q": "Cần lưu ý gì để phòng cháy trong gia đình?",
+        "a": "<p>Không để dây điện quá tải, không sạc pin xe điện qua đêm ở nơi kín, khóa van bình gas sau khi dùng, giữ lối thoát nạn thông thoáng và có bình chữa cháy mini ở nơi dễ lấy.</p>"
+      }
+    ]
+  },
+  {
+    "category": "An toàn giao thông",
+    "icon": "car",
+    "faqs": [
+      {
+        "q": "Đăng ký xe lần đầu có làm trực tuyến được không?",
+        "a": "<p>Chủ xe có thể kê khai đăng ký xe trên Cổng dịch vụ công hoặc Ứng dụng định danh quốc gia; cơ quan đăng ký xe tiếp nhận trong giờ làm việc. Xem <strong>Dịch vụ hành chính</strong>.</p>"
+      },
+      {
+        "q": "Cần lưu ý gì khi tham gia giao thông cùng trẻ em?",
+        "a": "<p>Luôn đội mũ bảo hiểm đạt chuẩn cho cả người lớn và trẻ em, không chở quá số người quy định và không uống rượu bia khi lái xe.</p>"
+      }
+    ]
+  },
+  {
+    "category": "Giờ làm việc & tiếp dân",
+    "icon": "clock",
+    "faqs": [
+      {
+        "q": "Công an làm việc vào những giờ nào?",
+        "a": "<p>Xem giờ làm việc tại <strong>Cổng thông tin số › Địa chỉ</strong>. Trực ban hoạt động 24/24 kể cả ngày lễ, thứ Bảy, Chủ nhật.</p>"
+      },
+      {
+        "q": "Tôi muốn gặp lãnh đạo thì sao?",
+        "a": "<p>Xem lịch lãnh đạo tiếp dân và địa điểm trong mục <strong>Lịch tiếp dân</strong>.</p>"
+      }
+    ]
+  }
+]

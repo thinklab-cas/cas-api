@@ -1,0 +1,379 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UnitType {
+  XA
+  PHUONG
+  THI_TRAN
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+  HANDLER
+}
+
+enum GeocodeStatus {
+  PENDING
+  OK
+  MANUAL
+  FAILED
+}
+
+enum ScheduleKind {
+  LEADER
+  REGULAR
+}
+
+enum FeedbackStatus {
+  NEW
+  PROCESSING
+  REPLIED
+  CLOSED
+}
+
+enum NewsStatus {
+  DRAFT
+  PUBLISHED
+}
+
+/// Cấu hình đơn vị — luôn chỉ có 1 dòng (id = 1)
+model SiteSetting {
+  id               Int      @id @default(1)
+  unitType         UnitType @default(XA)
+  placeName        String   @default("[TÊN XÃ]")
+  address          String   @default("")
+  hotline          String   @default("")
+  slogan           String   @default("")
+  primaryColor     String   @default("#0B5FA5")
+  logoUrl          String   @default("")
+  workingHours     String   @default("")
+  addressIntro     String   @default("")
+  directionsUrl    String   @default("")
+  facebookUrl      String   @default("")
+  zaloOaUrl        String   @default("")
+  mapCenterLat     Float    @default(21.0285)
+  mapCenterLng     Float    @default(105.8542)
+  mapZoom          Int      @default(14)
+  /// Đã xác nhận thông tin đơn vị là thật (tắt cảnh báo giữ chỗ)
+  confirmedAt      DateTime?
+  updatedAt        DateTime @updatedAt
+}
+
+model HomeBanner {
+  id            Int      @id @default(autoincrement())
+  title         String
+  imageUrl      String   @default("")
+  linkUrl       String   @default("")
+  sortOrder     Int      @default(0)
+  enabled       Boolean  @default(true)
+  isPlaceholder Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model HomeMenuItem {
+  id           Int     @id @default(autoincrement())
+  key          String  @unique
+  label        String
+  description  String  @default("")
+  icon         String
+  color        String  @default("blue")
+  sortOrder    Int     @default(0)
+  enabled      Boolean @default(true)
+  isComingSoon Boolean @default(false)
+}
+
+model UtilityItem {
+  id        Int     @id @default(autoincrement())
+  key       String  @unique
+  label     String
+  icon      String
+  sortOrder Int     @default(0)
+  enabled   Boolean @default(true)
+}
+
+model Hamlet {
+  id            Int       @id @default(autoincrement())
+  name          String    @unique
+  sortOrder     Int       @default(0)
+  enabled       Boolean   @default(true)
+  isPlaceholder Boolean   @default(false)
+  officers      Officer[]
+  citizens      Citizen[]
+}
+
+model Officer {
+  id            Int           @id @default(autoincrement())
+  fullName      String
+  rank          String
+  position      String
+  phone         String
+  address       String        @default("")
+  areaNote      String        @default("")
+  avatarUrl     String        @default("")
+  lat           Float?
+  lng           Float?
+  geocodeStatus GeocodeStatus @default(PENDING)
+  enabled       Boolean       @default(true)
+  sortOrder     Int           @default(0)
+  isMock        Boolean       @default(false)
+  hamlets       Hamlet[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model FaqCategory {
+  id            Int     @id @default(autoincrement())
+  name          String  @unique
+  icon          String  @default("help-circle")
+  sortOrder     Int     @default(0)
+  enabled       Boolean @default(true)
+  faqs          Faq[]
+}
+
+model Faq {
+  id            Int         @id @default(autoincrement())
+  categoryId    Int
+  category      FaqCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  question      String
+  answerHtml    String
+  sortOrder     Int         @default(0)
+  enabled       Boolean     @default(true)
+  isPlaceholder Boolean     @default(false)
+  updatedAt     DateTime    @updatedAt
+
+  @@index([categoryId])
+}
+
+model AdminService {
+  id            Int      @id @default(autoincrement())
+  name          String   @unique
+  icon          String   @default("file-text")
+  color         String   @default("green")
+  summary       String   @default("")
+  /// Mô tả thủ tục (văn bản thuần, xuống dòng giữ nguyên)
+  description   String   @default("")
+  url           String   @default("")
+  /// Ảnh QR riêng (tùy chọn). Không có thì mini app tự sinh QR từ url
+  qrUrl         String   @default("")
+  attachmentName String  @default("")
+  attachmentUrl String   @default("")
+  sortOrder     Int      @default(0)
+  enabled       Boolean  @default(true)
+  /// Đường dẫn/nội dung chưa được đơn vị xác nhận
+  isPlaceholder Boolean  @default(false)
+  updatedAt     DateTime @updatedAt
+}
+
+model DirectoryEntry {
+  id            Int     @id @default(autoincrement())
+  title         String
+  holderName    String  @default("")
+  phone         String  @default("")
+  description   String  @default("")
+  sortOrder     Int     @default(0)
+  enabled       Boolean @default(true)
+  isPlaceholder Boolean @default(false)
+}
+
+model TimelineEntry {
+  id            Int     @id @default(autoincrement())
+  label         String
+  contentHtml   String
+  sortOrder     Int     @default(0)
+  enabled       Boolean @default(true)
+  isPlaceholder Boolean @default(false)
+}
+
+model ReceptionSite {
+  id            Int                 @id @default(autoincrement())
+  name          String
+  address       String              @default("")
+  description   String              @default("")
+  directionsUrl String              @default("")
+  sortOrder     Int                 @default(0)
+  enabled       Boolean             @default(true)
+  isPlaceholder Boolean             @default(false)
+  schedules     ReceptionSchedule[]
+}
+
+model ReceptionSchedule {
+  id            Int           @id @default(autoincrement())
+  kind          ScheduleKind
+  title         String
+  content       String        @default("")
+  /// Chỉ lịch LEADER: ngày tiếp
+  date          DateTime?     @db.Date
+  /// Chỉ lịch REGULAR: ví dụ "Thứ 2 - Thứ 6"
+  daysText      String        @default("")
+  /// Ví dụ "08:00 - 10:30" hoặc "07:00 - 11:30 và 13:30 - 17:00"
+  timeText      String
+  leaderName    String        @default("")
+  leaderTitle   String        @default("")
+  siteId        Int?
+  site          ReceptionSite? @relation(fields: [siteId], references: [id], onDelete: SetNull)
+  enabled       Boolean       @default(true)
+  isPlaceholder Boolean       @default(false)
+  updatedAt     DateTime      @updatedAt
+
+  @@index([kind, date])
+}
+
+model Citizen {
+  id                 Int        @id @default(autoincrement())
+  zaloId             String     @unique
+  zaloName           String     @default("")
+  zaloAvatar         String     @default("")
+  hamletId           Int?
+  hamlet             Hamlet?    @relation(fields: [hamletId], references: [id], onDelete: SetNull)
+  fullName           String     @default("")
+  phone              String     @default("")
+  /// CCCD mã hóa AES-256-GCM (base64)
+  nationalIdEnc      String     @default("")
+  nationalIdLast4    String     @default("")
+  address            String     @default("")
+  consentAt          DateTime?
+  profileCompletedAt DateTime?
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+  feedbacks          Feedback[]
+}
+
+model FeedbackCategory {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique
+  sortOrder Int        @default(0)
+  enabled   Boolean    @default(true)
+  feedbacks Feedback[]
+}
+
+model Feedback {
+  id            Int                  @id @default(autoincrement())
+  code          String               @unique
+  citizenId     Int
+  citizen       Citizen              @relation(fields: [citizenId], references: [id])
+  hamletId      Int?
+  title         String
+  categoryId    Int?
+  category      FeedbackCategory?    @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  content       String
+  location      String
+  lat           Float?
+  lng           Float?
+  isAnonymous   Boolean              @default(true)
+  status        FeedbackStatus       @default(NEW)
+  internalNote  String               @default("")
+  replyContent  String               @default("")
+  repliedAt     DateTime?
+  handledById   Int?
+  handledBy     AdminUser?           @relation(fields: [handledById], references: [id], onDelete: SetNull)
+  /// Lần người dân xem phản hồi gần nhất
+  citizenSeenAt DateTime?
+  attachments   FeedbackAttachment[]
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  @@index([status, createdAt])
+  @@index([citizenId])
+}
+
+model FeedbackAttachment {
+  id         Int      @id @default(autoincrement())
+  feedbackId Int
+  feedback   Feedback @relation(fields: [feedbackId], references: [id], onDelete: Cascade)
+  uploadId   Int
+  upload     Upload   @relation(fields: [uploadId], references: [id])
+}
+
+model NewsCategory {
+  id        Int     @id @default(autoincrement())
+  name      String  @unique
+  slug      String  @unique
+  sortOrder Int     @default(0)
+  enabled   Boolean @default(true)
+  news      News[]
+}
+
+model News {
+  id            Int          @id @default(autoincrement())
+  title         String
+  slug          String       @unique
+  summary       String       @default("")
+  contentHtml   String
+  categoryId    Int
+  category      NewsCategory @relation(fields: [categoryId], references: [id])
+  coverUrl      String       @default("")
+  status        NewsStatus   @default(DRAFT)
+  publishAt     DateTime?
+  isPinned      Boolean      @default(false)
+  isMock        Boolean      @default(false)
+  authorId      Int?
+  author        AdminUser?   @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@index([status, publishAt])
+}
+
+model AdminUser {
+  id                 Int        @id @default(autoincrement())
+  username           String     @unique
+  fullName           String
+  passwordHash       String
+  role               Role
+  active             Boolean    @default(true)
+  mustChangePassword Boolean    @default(true)
+  failedAttempts     Int        @default(0)
+  lockedUntil        DateTime?
+  refreshTokenHash   String     @default("")
+  lastLoginAt        DateTime?
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+  auditLogs          AuditLog[]
+  feedbacks          Feedback[]
+  news               News[]
+}
+
+model AuditLog {
+  id         Int        @id @default(autoincrement())
+  userId     Int?
+  user       AdminUser? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  username   String     @default("")
+  action     String
+  entity     String
+  entityId   String     @default("")
+  summary    String     @default("")
+  ip         String     @default("")
+  createdAt  DateTime   @default(now())
+
+  @@index([createdAt])
+  @@index([entity])
+}
+
+model Upload {
+  id          Int                  @id @default(autoincrement())
+  fileName    String               @unique
+  mime        String
+  size        Int
+  kind        String               @default("image")
+  createdById Int?
+  createdAt   DateTime             @default(now())
+  attachments FeedbackAttachment[]
+}
+
+model GeocodeCache {
+  key         String   @id
+  query       String
+  lat         Float?
+  lng         Float?
+  displayName String   @default("")
+  createdAt   DateTime @default(now())
+}
