@@ -24,7 +24,7 @@ Hệ thống yêu cầu **đổi mật khẩu** (≥ 10 ký tự, có chữ hoa,
 7. **Tin tức:** xóa/ẩn tin mẫu, đăng tin thật.
 
 ## Từng chức năng
-- **Cảnh sát khu vực:** *Thêm mới* → nhập họ tên, cấp bậc, số điện thoại (người dân sẽ gọi số này) → nhập **địa chỉ** → **Tìm vị trí trên bản đồ**. Ghim chưa đúng? **Kéo ghim** hoặc bấm đúng chỗ trên bản đồ (hệ thống ghi nhận “Đã chỉnh tay”). Chọn các **tổ dân cư phụ trách**.
+- **Cảnh sát khu vực:** *Thêm mới* → nhập họ tên, cấp bậc, số điện thoại (người dân sẽ gọi số này) → nhập **địa chỉ** rồi bấm Enter (hoặc rời khỏi ô) → hệ thống **tự định vị trên bản đồ**. Kiểm tra ghim: chưa đúng thì **kéo ghim** hoặc bấm đúng chỗ trên bản đồ (ghi nhận “Đã chỉnh tay”); vẫn sửa được các thông tin khác. Khi ghim đúng, bấm **Xác nhận vị trí này**, sau đó bấm **Lưu**. **Chưa xác nhận thì không lưu được**; đổi địa chỉ hoặc dời ghim thì phải xác nhận lại. Chọn các **tổ dân cư phụ trách**.
 - **Phản ánh góp ý:** lọc theo trạng thái/tổ/ngày → bấm dòng để xem chi tiết và ảnh. Quy trình: *Mới → Bắt đầu xử lý → nhập “Phản hồi cho người dân” → Gửi phản hồi (Đã trả lời) → Đóng*. “Ghi chú nội bộ” người dân không thấy. Phản ánh **ẩn danh** sẽ không hiện thông tin người gửi. **Xuất Excel** theo bộ lọc.
 - **Tin tức:** tạo chuyên mục trước; bài ở trạng thái *Bản nháp* chưa hiện; chọn *Xuất bản* (có thể đặt giờ xuất bản trong tương lai); bật *Ghim* để lên đầu.
 - **Trợ lý ảo:** tạo *Lĩnh vực*, rồi thêm *Câu hỏi & trả lời*. Không dùng AI — người dân bấm câu hỏi để xem đáp án.
