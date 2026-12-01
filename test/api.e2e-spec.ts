@@ -160,6 +160,14 @@ describe('Cảnh sát khu vực & geocode (admin phải xác nhận vị trí)',
     const n = (await http().get('/api/admin/officers').set(bearer(tok.admin1))).body.total;
     expect(n).toBe(9);
   });
+  it('gợi ý địa chỉ khi gõ (typeahead): cần đăng nhập, cần ≥3 ký tự', async () => {
+    await http().get('/api/admin/geocode/suggest?q=abc').expect(401);
+    const r = await http().get('/api/admin/geocode/suggest?q=10%20Lương%20Thế%20Vinh&lat=19.8&lng=105.78').set(bearer(tok.admin1)).expect(200);
+    expect(r.body.items.length).toBe(3);
+    expect(r.body.items[0]).toMatchObject({ precision: 'street' });
+    expect((await http().get('/api/admin/geocode/suggest?q=ab').set(bearer(tok.admin1)).expect(200)).body.items).toEqual([]);
+    expect((await http().get('/api/admin/geocode/suggest?q=KHONGTIM').set(bearer(tok.admin1)).expect(200)).body.items).toEqual([]);
+  });
   it('chỉ có địa chỉ, chưa có tọa độ → 400 LOCATION_REQUIRED (không tự dò & ghi)', async () => {
     const r = await post(base).expect(400);
     expect(r.body.code).toBe('LOCATION_REQUIRED');

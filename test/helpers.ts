@@ -14,6 +14,9 @@ export const mockGeocoder = {
     mockGeocoder.calls++;
     return q.includes('KHONGTIM') ? null : { lat: 21.03, lng: 105.85, displayName: `mock:${q}` };
   },
+  async suggest(q: string, limit: number) {
+    return q.includes('KHONGTIM') ? [] : [1, 2, 3].slice(0, limit).map((i) => ({ lat: 21 + i / 100, lng: 105 + i / 100, displayName: `${q} #${i}`, precision: i === 1 ? 'street' : 'house' }));
+  },
 };
 
 export async function createApp() {

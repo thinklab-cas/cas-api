@@ -29,7 +29,7 @@ services:
       SEED_ADMIN_USERNAME: ${SEED_ADMIN_USERNAME:-superadmin}
       SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
       CORS_ORIGINS: ${CORS_ORIGINS:-https://h5.zdn.vn,zbrowser://h5.zdn.vn}
-      GEOCODER_PROVIDER: ${GEOCODER_PROVIDER:-nominatim}
+      GEOCODER_PROVIDER: ${GEOCODER_PROVIDER:-photon}
       GEOCODER_USER_AGENT: ${GEOCODER_USER_AGENT:-CongAnSo/1.0}
       ZALO_MOCK: "false"
     volumes: [uploads:/data/uploads]

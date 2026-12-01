@@ -14,7 +14,7 @@ import { AuthController } from './modules/auth.controller';
 import { CitizenController } from './modules/citizen.controller';
 import { CrudController } from './modules/crud.controller';
 import { CitizensAdminController, FeedbackAdminController, FeedbackQuery } from './modules/feedback.admin.controller';
-import { GEOCODER, GeocodeController, GeocodeService, NominatimProvider, NoneProvider } from './modules/geocode';
+import { GEOCODER, GeocodeController, GeocodeService, NominatimProvider, NoneProvider, PhotonProvider } from './modules/geocode';
 import { NewsAdminController } from './modules/news.controller';
 import { OfficersController, OfficersService } from './modules/officers.controller';
 import { PublicController } from './modules/public.controller';
@@ -43,7 +43,7 @@ import { ZaloService } from './modules/zalo';
   providers: [
     AppConfig, PrismaService, CryptoService, AuditService, FeedbackQuery, SettingsService, OfficersService, GeocodeService, UploadsService, LocalStorage, ZaloService,
     AdminGuard, CitizenGuard, ProfileCompleteGuard,
-    { provide: GEOCODER, inject: [AppConfig], useFactory: (c: AppConfig) => (c.geocoderProvider === 'nominatim' ? new NominatimProvider(c) : new NoneProvider()) },
+    { provide: GEOCODER, inject: [AppConfig], useFactory: (c: AppConfig) => (c.geocoderProvider === 'nominatim' ? new NominatimProvider(c) : c.geocoderProvider === 'none' ? new NoneProvider() : new PhotonProvider(c)) },
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
     { provide: APP_INTERCEPTOR, useClass: AuditInterceptor },

@@ -23,9 +23,10 @@ export class AppConfig {
   readonly assetsDir = path.resolve(process.env.ASSETS_DIR ?? './assets');
   readonly zaloMock = process.env.ZALO_MOCK === 'true';
   readonly zaloGraphUrl = process.env.ZALO_GRAPH_URL ?? 'https://graph.zalo.me/v2.0/me';
-  readonly geocoderProvider = process.env.GEOCODER_PROVIDER ?? 'nominatim';
+  readonly geocoderProvider = process.env.GEOCODER_PROVIDER ?? 'photon';
   readonly geocoderUserAgent = process.env.GEOCODER_USER_AGENT ?? 'CongAnSo/1.0 (+quan-tri@example.invalid)';
   readonly geocoderBaseUrl = process.env.GEOCODER_BASE_URL ?? 'https://nominatim.openstreetmap.org';
+  readonly photonUrl = process.env.GEOCODER_PHOTON_URL ?? 'https://photon.komoot.io';
   readonly geocoderCountry = process.env.GEOCODER_COUNTRY ?? 'vn';
   readonly encryptionKey: Buffer = this.deriveKey();
 

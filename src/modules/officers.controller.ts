@@ -13,7 +13,7 @@ export class OfficersService {
   /**
    * Quy tắc vị trí (admin phải XÁC NHẬN thì mới ghi nhận):
    * - Địa chỉ hoặc tọa độ thay đổi (hoặc tạo mới có địa chỉ) → bắt buộc có tọa độ và `locationConfirmed = true`.
-   * - Trạng thái: OK nếu ghim đúng bằng kết quả dò địa chỉ (xác minh qua cache geocode), ngược lại MANUAL (đã chỉnh tay).
+   * - Trạng thái: OK nếu admin chọn đúng kết quả hệ thống tìm được (không kéo ghim), ngược lại MANUAL (đã chỉnh tay).
    * - Không tự dò địa chỉ khi lưu: việc dò & xem trước trên bản đồ do admin thực hiện (POST /admin/geocode).
    */
   async coords(d: any, confirmed: boolean | undefined, hint: string | undefined, existing?: { lat: number | null; lng: number | null; address: string; geocodeStatus: string }) {
@@ -26,11 +26,7 @@ export class OfficersService {
     }
     if (!hasXY) return { lat: existing?.lat ?? null, lng: existing?.lng ?? null, geocodeStatus: (existing?.geocodeStatus ?? 'PENDING') as string };
     if (!xyChanged) return { lat: d.lat, lng: d.lng, geocodeStatus: existing!.geocodeStatus };
-    let status = 'MANUAL';
-    if (hint === 'OK' && d.address) {
-      const r = await this.geo.lookup(d.address).catch(() => null);
-      if (r && Math.abs(r.lat - d.lat) < 1e-5 && Math.abs(r.lng - d.lng) < 1e-5) status = 'OK';
-    }
+    const status = hint === 'OK' ? 'OK' : 'MANUAL';
     return { lat: d.lat, lng: d.lng, geocodeStatus: status };
   }
   async save(id: number | null, body: unknown) {
