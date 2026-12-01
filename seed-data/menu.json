@@ -1,0 +1,50 @@
+[
+  {
+    "key": "officers",
+    "label": "Cảnh sát khu vực",
+    "description": "Xem và gọi cán bộ phụ trách khu vực của bạn",
+    "icon": "shield-check",
+    "color": "blue",
+    "sortOrder": 1
+  },
+  {
+    "key": "assistant",
+    "label": "Trợ lý ảo CAND",
+    "description": "Tìm câu trả lời cho các thắc mắc thường gặp",
+    "icon": "bot",
+    "color": "teal",
+    "sortOrder": 2
+  },
+  {
+    "key": "services",
+    "label": "Dịch vụ hành chính",
+    "description": "Cư trú, đăng ký xe… làm trực tuyến",
+    "icon": "folder-open",
+    "color": "orange",
+    "sortOrder": 3
+  },
+  {
+    "key": "portal",
+    "label": "Cổng thông tin số",
+    "description": "Cơ cấu tổ chức, lịch sử, địa chỉ đơn vị",
+    "icon": "landmark",
+    "color": "indigo",
+    "sortOrder": 4
+  },
+  {
+    "key": "reception",
+    "label": "Lịch tiếp dân",
+    "description": "Biết khi nào, ở đâu có người tiếp",
+    "icon": "calendar-days",
+    "color": "green",
+    "sortOrder": 5
+  },
+  {
+    "key": "feedback",
+    "label": "Phản ánh góp ý",
+    "description": "Gửi phản ánh kèm ảnh, theo dõi kết quả",
+    "icon": "message-square-text",
+    "color": "red",
+    "sortOrder": 6
+  }
+]

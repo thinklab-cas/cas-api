@@ -1,0 +1,43 @@
+# Chạy: cp .env.example .env  (điền giá trị) → docker compose up -d --build
+# ⚠ Tệp này chưa chạy thử trong phiên phát triển (máy dev không bật Docker) — xem docs/ASSUMPTIONS.md A-25.
+name: cong-an-so
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Đặt POSTGRES_PASSWORD trong .env}
+      POSTGRES_DB: ${POSTGRES_DB:-cas}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cas} -d ${POSTGRES_DB:-cas}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    # Không mở cổng 5432 ra ngoài.
+  api:
+    build: { context: ../, dockerfile: Dockerfile }
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-cas}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-cas}?schema=public
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?}
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:?}
+      SEED_ADMIN_USERNAME: ${SEED_ADMIN_USERNAME:-superadmin}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://h5.zdn.vn,zbrowser://h5.zdn.vn}
+      GEOCODER_PROVIDER: ${GEOCODER_PROVIDER:-nominatim}
+      GEOCODER_USER_AGENT: ${GEOCODER_USER_AGENT:-CongAnSo/1.0}
+      ZALO_MOCK: "false"
+    volumes: [uploads:/data/uploads]
+  web:
+    build: { context: ../../cas-admin, dockerfile: Dockerfile }   # repo cas-admin phải nằm cạnh cas-api
+    restart: unless-stopped
+    depends_on: [api]
+    environment: { DOMAIN: "${DOMAIN:?Đặt DOMAIN trong .env}" }
+    ports: ["80:80", "443:443"]
+    volumes: [caddy_data:/data, caddy_config:/config]
+volumes: { pgdata: {}, uploads: {}, caddy_data: {}, caddy_config: {} }

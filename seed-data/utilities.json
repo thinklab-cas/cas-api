@@ -1,0 +1,32 @@
+[
+  {
+    "key": "police-agencies",
+    "label": "Cơ quan công an",
+    "icon": "building-2",
+    "sortOrder": 1
+  },
+  {
+    "key": "fire-rescue",
+    "label": "PCCC & CHCN",
+    "icon": "flame",
+    "sortOrder": 2
+  },
+  {
+    "key": "traffic-camera",
+    "label": "Camera giao thông",
+    "icon": "video",
+    "sortOrder": 3
+  },
+  {
+    "key": "fine-lookup",
+    "label": "Tra cứu phạt nguội",
+    "icon": "search",
+    "sortOrder": 4
+  },
+  {
+    "key": "plate-lookup",
+    "label": "Tra cứu biển số",
+    "icon": "car",
+    "sortOrder": 5
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "sites": [
+    {
+      "name": "Trụ sở chính",
+      "address": "Trụ sở Công an xã [TÊN XÃ], [Số nhà, thôn/đường], xã [TÊN XÃ]",
+      "description": "Đặt tại trụ sở Công an xã (tiếp dân, hướng dẫn thủ tục hành chính). Hỗ trợ thủ tục cấp, đổi căn cước, đăng ký xe. [Nội dung giữ chỗ]",
+      "sortOrder": 1
+    },
+    {
+      "name": "Cụm tiếp dân số 2",
+      "address": "[Địa chỉ cụm tiếp dân số 2], xã [TÊN XÃ]",
+      "description": "[Mô tả phạm vi phụ trách của cụm tiếp dân — nội dung giữ chỗ]",
+      "sortOrder": 2
+    },
+    {
+      "name": "Cụm tiếp dân số 3",
+      "address": "[Địa chỉ cụm tiếp dân số 3], xã [TÊN XÃ]",
+      "description": "[Mô tả phạm vi phụ trách của cụm tiếp dân — nội dung giữ chỗ]",
+      "sortOrder": 3
+    }
+  ],
+  "regular": [
+    {
+      "title": "Tiếp dân thường xuyên",
+      "content": "Cán bộ trực ban tiếp công dân tại trụ sở Công an xã. Người dân mang theo giấy tờ tùy thân khi đến liên hệ. [Nội dung giữ chỗ]",
+      "daysText": "Thứ 2 - Thứ 6",
+      "timeText": "07:00 - 11:30 và 13:30 - 17:00",
+      "site": "Trụ sở chính"
+    }
+  ],
+  "leader": [
+    {
+      "title": "Lãnh đạo tiếp dân",
+      "content": "Tiếp dân hằng tuần vào thứ 3 để giải quyết các vấn đề nóng trong đời sống, an ninh trật tự của người dân. [Nội dung giữ chỗ]",
+      "date": "2026-12-01",
+      "timeText": "08:00 - 10:30",
+      "leaderName": "[Họ tên lãnh đạo]",
+      "leaderTitle": "[Cấp bậc] — Trưởng Công an xã",
+      "site": "Trụ sở chính"
+    },
+    {
+      "title": "Lãnh đạo tiếp dân",
+      "content": "Tiếp dân hằng tuần vào thứ 3 để giải quyết các vấn đề nóng trong đời sống, an ninh trật tự của người dân. [Nội dung giữ chỗ]",
+      "date": "2026-12-08",
+      "timeText": "08:00 - 10:30",
+      "leaderName": "[Họ tên lãnh đạo]",
+      "leaderTitle": "[Cấp bậc] — Trưởng Công an xã",
+      "site": "Trụ sở chính"
+    },
+    {
+      "title": "Lãnh đạo tiếp dân",
+      "content": "Tiếp dân hằng tuần vào thứ 3 để giải quyết các vấn đề nóng trong đời sống, an ninh trật tự của người dân. [Nội dung giữ chỗ]",
+      "date": "2026-12-15",
+      "timeText": "08:00 - 10:30",
+      "leaderName": "[Họ tên lãnh đạo]",
+      "leaderTitle": "[Cấp bậc] — Trưởng Công an xã",
+      "site": "Trụ sở chính"
+    },
+    {
+      "title": "Lãnh đạo tiếp dân",
+      "content": "Tiếp dân hằng tuần vào thứ 3 để giải quyết các vấn đề nóng trong đời sống, an ninh trật tự của người dân. [Nội dung giữ chỗ]",
+      "date": "2026-12-22",
+      "timeText": "08:00 - 10:30",
+      "leaderName": "[Họ tên lãnh đạo]",
+      "leaderTitle": "[Cấp bậc] — Trưởng Công an xã",
+      "site": "Trụ sở chính"
+    }
+  ]
+}

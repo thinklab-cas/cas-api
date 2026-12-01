@@ -1,0 +1,137 @@
+[
+  {
+    "fullName": "Nguyễn Văn An (mẫu)",
+    "rank": "Thiếu tá",
+    "position": "Cán bộ chiến sĩ - Cảnh sát khu vực",
+    "phone": "0900000001",
+    "address": "Số 10, Thôn 1, xã [TÊN XÃ]",
+    "areaNote": "Phụ trách Tổ dân cư số 1, 7",
+    "lat": 21.0285,
+    "lng": 105.8698,
+    "hamlets": [
+      "Tổ dân cư số 1",
+      "Tổ dân cư số 7"
+    ],
+    "sortOrder": 1
+  },
+  {
+    "fullName": "Trần Thị Bình (mẫu)",
+    "rank": "Đại úy",
+    "position": "Cán bộ chiến sĩ - Cảnh sát khu vực",
+    "phone": "0900000002",
+    "address": "Số 11, Thôn 2, xã [TÊN XÃ]",
+    "areaNote": "Phụ trách Tổ dân cư số 2, 8",
+    "lat": 21.041869,
+    "lng": 105.870133,
+    "hamlets": [
+      "Tổ dân cư số 2",
+      "Tổ dân cư số 8"
+    ],
+    "sortOrder": 2
+  },
+  {
+    "fullName": "Lê Minh Cường (mẫu)",
+    "rank": "Đại úy",
+    "position": "Cán bộ chiến sĩ - Cảnh sát khu vực",
+    "phone": "0900000003",
+    "address": "Số 12, Thôn 3, xã [TÊN XÃ]",
+    "areaNote": "Phụ trách Tổ dân cư số 3, 9",
+    "lat": 21.054105,
+    "lng": 105.858714,
+    "hamlets": [
+      "Tổ dân cư số 3",
+      "Tổ dân cư số 9"
+    ],
+    "sortOrder": 3
+  },
+  {
+    "fullName": "Phạm Quốc Dũng (mẫu)",
+    "rank": "Thượng úy",
+    "position": "Cán bộ chiến sĩ - Cảnh sát khu vực",
+    "phone": "0900000004",
+    "address": "Số 13, Thôn 4, xã [TÊN XÃ]",
+    "areaNote": "Phụ trách Tổ dân cư số 4, 10",
+    "lat": 21.04201,
+    "lng": 105.8464,
+    "hamlets": [
+      "Tổ dân cư số 4",
+      "Tổ dân cư số 10"
+    ],
+    "sortOrder": 4
+  },
+  {
+    "fullName": "Hoàng Thị Hà (mẫu)",
+    "rank": "Thượng úy",
+    "position": "Cán bộ chiến sĩ - Cảnh sát khu vực",
+    "phone": "0900000005",
+    "address": "Số 14, Thôn 1, xã [TÊN XÃ]",
+    "areaNote": "Phụ trách Tổ dân cư số 5, 11",
+    "lat": 21.035614,
+    "lng": 105.834653,
+    "hamlets": [
+      "Tổ dân cư số 5",
+      "Tổ dân cư số 11"
+    ],
+    "sortOrder": 5
+  },
+  {
+    "fullName": "Vũ Đức Hải (mẫu)",
+    "rank": "Trung úy",
+    "position": "Cán bộ chiến sĩ - Cảnh sát khu vực",
+    "phone": "0900000006",
+    "address": "Số 15, Thôn 2, xã [TÊN XÃ]",
+    "areaNote": "Phụ trách Tổ dân cư số 6, 12",
+    "lat": 21.019608,
+    "lng": 105.829768,
+    "hamlets": [
+      "Tổ dân cư số 6",
+      "Tổ dân cư số 12"
+    ],
+    "sortOrder": 6
+  },
+  {
+    "fullName": "Đặng Thu Hiền (mẫu)",
+    "rank": "Trung úy",
+    "position": "Cán bộ chiến sĩ - Cảnh sát khu vực",
+    "phone": "0900000007",
+    "address": "Số 16, Thôn 3, xã [TÊN XÃ]",
+    "areaNote": "Phụ trách Tổ dân cư số 7, 1",
+    "lat": 21.01499,
+    "lng": 105.8464,
+    "hamlets": [
+      "Tổ dân cư số 7",
+      "Tổ dân cư số 1"
+    ],
+    "sortOrder": 7
+  },
+  {
+    "fullName": "Bùi Văn Khoa (mẫu)",
+    "rank": "Thiếu tá",
+    "position": "Cán bộ chiến sĩ - Cảnh sát khu vực",
+    "phone": "0900000008",
+    "address": "Số 17, Thôn 4, xã [TÊN XÃ]",
+    "areaNote": "Phụ trách Tổ dân cư số 8, 2",
+    "lat": 21.008017,
+    "lng": 105.857811,
+    "hamlets": [
+      "Tổ dân cư số 8",
+      "Tổ dân cư số 2"
+    ],
+    "sortOrder": 8
+  },
+  {
+    "fullName": "Ngô Thị Lan (mẫu)",
+    "rank": "Đại úy",
+    "position": "Cán bộ chiến sĩ - Cảnh sát khu vực",
+    "phone": "0900000009",
+    "address": "Số 18, Thôn 1, xã [TÊN XÃ]",
+    "areaNote": "Phụ trách Tổ dân cư số 9, 3",
+    "lat": 21.011787,
+    "lng": 105.874116,
+    "hamlets": [
+      "Tổ dân cư số 9",
+      "Tổ dân cư số 3"
+    ],
+    "sortOrder": 9
+  }
+]

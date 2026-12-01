@@ -1,0 +1,38 @@
+[
+  {
+    "name": "An ninh trật tự",
+    "sortOrder": 1
+  },
+  {
+    "name": "Gây rối trật tự công cộng",
+    "sortOrder": 2
+  },
+  {
+    "name": "Môi trường",
+    "sortOrder": 3
+  },
+  {
+    "name": "Người nghi vấn",
+    "sortOrder": 4
+  },
+  {
+    "name": "Trộm cắp & phá hoại tài sản",
+    "sortOrder": 5
+  },
+  {
+    "name": "Ma túy",
+    "sortOrder": 6
+  },
+  {
+    "name": "Cư trú",
+    "sortOrder": 7
+  },
+  {
+    "name": "Dừng đỗ xe sai quy định",
+    "sortOrder": 8
+  },
+  {
+    "name": "Khác",
+    "sortOrder": 9
+  }
+]

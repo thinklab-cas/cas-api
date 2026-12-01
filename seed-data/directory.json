@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Trực ban Công an xã (24/24)",
+    "holderName": "",
+    "phone": "0900000000",
+    "description": "Lực lượng công an luôn có bộ phận trực chiến, tiếp nhận tin báo tố giác tội phạm và đảm bảo an ninh trật tự 24/24 tất cả các ngày trong tuần, kể cả các ngày lễ, thứ Bảy, Chủ nhật.",
+    "sortOrder": 1
+  },
+  {
+    "title": "Đồng chí [Cấp bậc] [Họ tên lãnh đạo], Trưởng Công an xã",
+    "holderName": "[Họ tên lãnh đạo]",
+    "phone": "0900000001",
+    "description": "Phụ trách chung công tác đơn vị",
+    "sortOrder": 2
+  },
+  {
+    "title": "Đồng chí [Cấp bậc] [Họ tên], Phó Trưởng Công an xã",
+    "holderName": "[Họ tên]",
+    "phone": "0900000002",
+    "description": "Phụ trách công tác Tổng hợp",
+    "sortOrder": 3
+  },
+  {
+    "title": "Đồng chí [Cấp bậc] [Họ tên], Phó Trưởng Công an xã",
+    "holderName": "[Họ tên]",
+    "phone": "0900000003",
+    "description": "Phụ trách công tác Cảnh sát khu vực",
+    "sortOrder": 4
+  },
+  {
+    "title": "Đồng chí [Cấp bậc] [Họ tên], Phó Trưởng Công an xã",
+    "holderName": "[Họ tên]",
+    "phone": "0900000004",
+    "description": "Phụ trách công tác Cảnh sát trật tự",
+    "sortOrder": 5
+  }
+]
