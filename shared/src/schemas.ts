@@ -126,6 +126,8 @@ export const officerSchema = z.object({
   lat: z.coerce.number().min(-90).max(90).nullable().optional(),
   lng: z.coerce.number().min(-180).max(180).nullable().optional(),
   geocodeStatus: z.enum(GEOCODE_STATUSES).optional(),
+  /** Admin đã bấm “Xác nhận vị trí” — bắt buộc khi địa chỉ/tọa độ thay đổi (xem OfficersService.save) */
+  locationConfirmed: z.boolean().optional(),
   hamletIds: z.array(z.coerce.number().int()).default([]),
   sortOrder: sort,
   enabled,

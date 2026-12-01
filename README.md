@@ -12,7 +12,7 @@ npm run seed                # tạo superadmin/123456 (chỉ dev, buộc đổi 
 npm run seed:images         # (tùy chọn) áp ảnh demo cho banner/tin mẫu
 npm run dev                 # http://localhost:3000/api/docs
 ```
-Test: `npm test` (38 test e2e, tự dựng PostgreSQL nhúng). Build: `npm run build` → `dist/` → `npm start`.
+Test: `npm test` (42 test e2e, tự dựng PostgreSQL nhúng). Build: `npm run build` → `dist/` → `npm start`.
 
 ## Cấu trúc
 `src/modules` (controller theo nghiệp vụ) · `src/common` (guard, config, crypto, sanitize) · `src/seed` · `prisma/` (schema + migration) · `seed-data/` (JSON khởi tạo) · `assets/` (ảnh giữ chỗ/demo, phục vụ ở `/assets`) · `shared/` (zod schema dùng chung) · `deploy/` (Docker Compose, backup/restore) · `docs/` (toàn bộ tài liệu dự án).

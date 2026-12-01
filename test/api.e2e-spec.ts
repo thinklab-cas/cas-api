@@ -147,27 +147,46 @@ describe('CRUD nội dung', () => {
   });
 });
 
-describe('Cảnh sát khu vực & geocode', () => {
+describe('Cảnh sát khu vực & geocode (admin phải xác nhận vị trí)', () => {
   let id: number;
-  it('nhập địa chỉ → tự geocode ra tọa độ', async () => {
+  const base = { fullName: 'Cán bộ thử', phone: '0900 111 222', address: 'Số 1 đường A', hamletIds: [] };
+  const post = (b: any) => http().post('/api/admin/officers').set(bearer(tok.admin1)).send(b);
+  it('dò địa chỉ → xem trước tọa độ, CHƯA lưu gì', async () => {
     const before = mockGeocoder.calls;
-    const r = await http().post('/api/admin/officers').set(bearer(tok.admin1)).send({ fullName: 'Cán bộ thử', phone: '0900 111 222', address: 'Số 1 đường A', hamletIds: [] }).expect(201);
-    expect(r.body.lat).toBeCloseTo(21.03);
+    const g = await http().post('/api/admin/geocode').set(bearer(tok.admin1)).send({ query: 'Số 1 đường A' }).expect(201);
+    expect(g.body.found).toBe(true);
+    expect(g.body.lat).toBeCloseTo(21.03);
+    expect(mockGeocoder.calls).toBeGreaterThan(before);
+    const n = (await http().get('/api/admin/officers').set(bearer(tok.admin1))).body.total;
+    expect(n).toBe(9);
+  });
+  it('chỉ có địa chỉ, chưa có tọa độ → 400 LOCATION_REQUIRED (không tự dò & ghi)', async () => {
+    const r = await post(base).expect(400);
+    expect(r.body.code).toBe('LOCATION_REQUIRED');
+  });
+  it('có tọa độ nhưng chưa xác nhận → 400 LOCATION_NOT_CONFIRMED', async () => {
+    const r = await post({ ...base, lat: 21.03, lng: 105.85, geocodeStatus: 'OK' }).expect(400);
+    expect(r.body.code).toBe('LOCATION_NOT_CONFIRMED');
+    await post({ ...base, lat: 21.03, lng: 105.85, locationConfirmed: false }).expect(400);
+  });
+  it('xác nhận đúng kết quả dò → lưu, trạng thái OK', async () => {
+    const r = await post({ ...base, lat: 21.03, lng: 105.85, geocodeStatus: 'OK', locationConfirmed: true }).expect(201);
     expect(r.body.geocodeStatus).toBe('OK');
     expect(r.body.phone).toBe('0900111222');
     id = r.body.id;
-    // cùng địa chỉ lần nữa → dùng cache, không gọi nhà cung cấp
-    const calls = mockGeocoder.calls;
-    await http().post('/api/admin/officers').set(bearer(tok.admin1)).send({ fullName: 'Cán bộ thử 2', phone: '0900111223', address: 'Số 1 đường A' }).expect(201);
-    expect(mockGeocoder.calls).toBe(calls);
-    expect(calls).toBeGreaterThan(before);
   });
-  it('kéo ghim chỉnh tay → MANUAL; địa chỉ không tìm thấy → FAILED', async () => {
-    const r = await http().put(`/api/admin/officers/${id}`).set(bearer(tok.admin1)).send({ fullName: 'Cán bộ thử', phone: '0900111222', address: 'Số 1 đường A', lat: 21.05, lng: 105.9 }).expect(200);
+  it('kéo ghim chỉnh tay rồi xác nhận → MANUAL; sửa thông tin khác không cần xác nhận lại', async () => {
+    await http().put(`/api/admin/officers/${id}`).set(bearer(tok.admin1)).send({ ...base, lat: 21.05, lng: 105.9 }).expect(400);
+    const r = await http().put(`/api/admin/officers/${id}`).set(bearer(tok.admin1)).send({ ...base, lat: 21.05, lng: 105.9, geocodeStatus: 'MANUAL', locationConfirmed: true }).expect(200);
     expect(r.body.geocodeStatus).toBe('MANUAL');
     expect(r.body.lat).toBe(21.05);
-    const f = await http().post('/api/admin/officers').set(bearer(tok.admin1)).send({ fullName: 'Cán bộ KT', phone: '0900111224', address: 'KHONGTIM xyz' }).expect(201);
-    expect(f.body.geocodeStatus).toBe('FAILED');
+    const r2 = await http().put(`/api/admin/officers/${id}`).set(bearer(tok.admin1)).send({ ...base, fullName: 'Tên mới', lat: 21.05, lng: 105.9 }).expect(200);
+    expect(r2.body.fullName).toBe('Tên mới');
+    expect(r2.body.geocodeStatus).toBe('MANUAL');
+  });
+  it('đổi địa chỉ phải dò và xác nhận lại; địa chỉ không tìm thấy → found=false', async () => {
+    await http().put(`/api/admin/officers/${id}`).set(bearer(tok.admin1)).send({ ...base, address: 'Số 2 đường B', lat: 21.05, lng: 105.9 }).expect(400);
+    await http().put(`/api/admin/officers/${id}`).set(bearer(tok.admin1)).send({ ...base, address: 'Số 2 đường B', lat: 21.03, lng: 105.85, geocodeStatus: 'OK', locationConfirmed: true }).expect(200);
     const g = await http().post('/api/admin/geocode').set(bearer(tok.admin1)).send({ query: 'KHONGTIM abc' }).expect(201);
     expect(g.body.found).toBe(false);
   });
