@@ -168,6 +168,14 @@ describe('Cảnh sát khu vực & geocode (admin phải xác nhận vị trí)',
     expect((await http().get('/api/admin/geocode/suggest?q=ab').set(bearer(tok.admin1)).expect(200)).body.items).toEqual([]);
     expect((await http().get('/api/admin/geocode/suggest?q=KHONGTIM').set(bearer(tok.admin1)).expect(200)).body.items).toEqual([]);
   });
+  it('ghim → địa chỉ gần nhất (reverse geocode) để đồng bộ ô địa chỉ', async () => {
+    await http().get('/api/admin/geocode/reverse?lat=21&lng=105').expect(401);
+    const r = await http().get('/api/admin/geocode/reverse?lat=21.03&lng=105.85').set(bearer(tok.admin1)).expect(200);
+    expect(r.body).toMatchObject({ found: true, precision: 'street' });
+    expect(r.body.displayName).toContain('21.030');
+    expect((await http().get('/api/admin/geocode/reverse?lat=85&lng=105').set(bearer(tok.admin1)).expect(200)).body.found).toBe(false);
+    await http().get('/api/admin/geocode/reverse?lat=abc&lng=1').set(bearer(tok.admin1)).expect(400);
+  });
   it('chỉ có địa chỉ, chưa có tọa độ → 400 LOCATION_REQUIRED (không tự dò & ghi)', async () => {
     const r = await post(base).expect(400);
     expect(r.body.code).toBe('LOCATION_REQUIRED');
