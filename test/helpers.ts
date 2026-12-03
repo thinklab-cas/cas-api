@@ -37,11 +37,12 @@ export async function adminLogin(http: () => request.SuperTest<request.Test>, us
   return r;
 }
 /** Tạo tài khoản admin đã đổi mật khẩu sẵn để test theo vai trò. */
-export async function makeUser(prisma: PrismaService, username: string, role: 'ADMIN' | 'EDITOR' | 'HANDLER' | 'SUPER_ADMIN') {
+export async function makeUser(prisma: PrismaService, username: string, role: 'ADMIN' | 'EDITOR' | 'HANDLER' | 'SUPER_ADMIN', opts: { roleKey?: string; hamletId?: number } = {}) {
   const argon2 = await import('argon2');
+  const rd = opts.roleKey ? await prisma.roleDef.findUnique({ where: { key: opts.roleKey } }) : null;
   await prisma.adminUser.upsert({
     where: { username }, update: { active: true, failedAttempts: 0, lockedUntil: null },
-    create: { username, fullName: `Test ${role}`, role, passwordHash: await argon2.hash('Passw0rd-Test'), mustChangePassword: false },
+    create: { username, fullName: `Test ${role}`, role, roleDefId: rd?.id ?? null, hamletId: opts.hamletId ?? null, passwordHash: await argon2.hash('Passw0rd-Test'), mustChangePassword: false },
   });
 }
 export const bearer = (t: string) => ({ Authorization: `Bearer ${t}` });

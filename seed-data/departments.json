@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Cán bộ Địa chính – XD",
+    "sortOrder": 1
+  },
+  {
+    "name": "Cán bộ Văn hóa – XH",
+    "sortOrder": 2
+  },
+  {
+    "name": "Cán bộ Đô thị – MT",
+    "sortOrder": 3
+  },
+  {
+    "name": "Cán bộ Tư pháp – HT",
+    "sortOrder": 4
+  },
+  {
+    "name": "Văn phòng UBND",
+    "sortOrder": 5
+  },
+  {
+    "name": "Đội trật tự đô thị",
+    "sortOrder": 6
+  },
+  {
+    "name": "Công an phường",
+    "sortOrder": 7
+  }
+]

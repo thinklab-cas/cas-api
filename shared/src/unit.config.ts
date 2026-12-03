@@ -11,22 +11,22 @@ export const UNIT_TYPE_LABEL: Record<UnitType, string> = {
   THI_TRAN: 'thị trấn',
 };
 
-export const UNIT_PLACEHOLDER_NAME = '[TÊN XÃ]';
+export const UNIT_PLACEHOLDER_NAME = 'Hạc Thành';
 
 export const UNIT_DEFAULTS = {
-  unitType: 'XA' as UnitType,
+  unitType: 'PHUONG' as UnitType,
   /** Tên địa danh (không kèm "Công an xã"). Đổi một lần trong Admin. */
   placeName: UNIT_PLACEHOLDER_NAME,
-  address: 'Số 1, Thôn 1, xã [TÊN XÃ], huyện [TÊN HUYỆN], tỉnh [TÊN TỈNH]',
+  address: 'Trụ sở UBND phường Hạc Thành, tỉnh Thanh Hóa [cập nhật số nhà, đường]',
   hotline: '0900 000 000',
-  slogan: 'Kỷ luật nhất - Trung thành nhất - Gần dân nhất',
-  primaryColor: '#0B5FA5',
+  slogan: 'Cổng thông tin số của UBND phường',
+  primaryColor: '#B3121B',
   workingHours: 'Buổi sáng: 07:00 – 11:30; Buổi chiều: 13:30 – 17:00 (thứ Hai đến thứ Sáu)',
-  /** Tâm bản đồ mặc định (Hà Nội) — Admin chỉnh theo địa bàn thật. */
-  mapCenter: { lat: 21.0285, lng: 105.8542, zoom: 14 },
+  /** Tâm bản đồ mặc định (khu vực trung tâm Thanh Hóa) — Admin chỉnh theo địa bàn thật. */
+  mapCenter: { lat: 19.8067, lng: 105.7852, zoom: 14 },
 };
 
-/** Tên hiển thị đầy đủ: "Công an xã [TÊN XÃ]". */
+/** Tên hiển thị đầy đủ: "UBND phường Hạc Thành". */
 export function unitDisplayName(unitType: UnitType, placeName: string): string {
-  return `Công an ${UNIT_TYPE_LABEL[unitType]} ${placeName}`.trim();
+  return `UBND ${UNIT_TYPE_LABEL[unitType]} ${placeName}`.trim();
 }

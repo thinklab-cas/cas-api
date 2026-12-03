@@ -1,38 +1,44 @@
 [
   {
-    "name": "An ninh trật tự",
+    "name": "Trật tự đô thị",
+    "color": "#B3121B",
+    "slaDays": 5,
+    "isPolice": false,
     "sortOrder": 1
   },
   {
-    "name": "Gây rối trật tự công cộng",
+    "name": "Môi trường",
+    "color": "#1F8A4C",
+    "slaDays": 5,
+    "isPolice": false,
     "sortOrder": 2
   },
   {
-    "name": "Môi trường",
+    "name": "Hạ tầng",
+    "color": "#2463EB",
+    "slaDays": 5,
+    "isPolice": false,
     "sortOrder": 3
   },
   {
-    "name": "Người nghi vấn",
+    "name": "An ninh trật tự",
+    "color": "#7A3FC2",
+    "slaDays": 1,
+    "isPolice": true,
     "sortOrder": 4
   },
   {
-    "name": "Trộm cắp & phá hoại tài sản",
+    "name": "Thủ tục hành chính",
+    "color": "#B77900",
+    "slaDays": 3,
+    "isPolice": false,
     "sortOrder": 5
   },
   {
-    "name": "Ma túy",
-    "sortOrder": 6
-  },
-  {
-    "name": "Cư trú",
-    "sortOrder": 7
-  },
-  {
-    "name": "Dừng đỗ xe sai quy định",
-    "sortOrder": 8
-  },
-  {
     "name": "Khác",
-    "sortOrder": 9
+    "color": "#8a8f98",
+    "slaDays": 5,
+    "isPolice": false,
+    "sortOrder": 6
   }
 ]

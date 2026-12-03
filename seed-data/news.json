@@ -1,142 +1,62 @@
 {
   "categories": [
     {
-      "name": "Phòng chống lừa đảo trực tuyến",
-      "slug": "luadao"
+      "name": "Trật tự đô thị",
+      "slug": "trat-tu-do-thi"
     },
     {
-      "name": "Phòng cháy chữa cháy",
-      "slug": "pccc"
+      "name": "An ninh trật tự",
+      "slug": "an-ninh-trat-tu"
     },
     {
-      "name": "An toàn giao thông",
-      "slug": "attt"
+      "name": "Chuyển đổi số",
+      "slug": "chuyen-doi-so"
     },
     {
-      "name": "Cư trú & định danh điện tử",
-      "slug": "cutru"
+      "name": "Môi trường",
+      "slug": "moi-truong"
     }
   ],
   "items": [
     {
-      "category": "Phòng chống lừa đảo trực tuyến",
-      "title": "Cảnh giác với cuộc gọi giả danh cán bộ công an, yêu cầu chuyển tiền",
-      "summary": "Đối tượng lừa đảo thường giả danh cán bộ công an, viện kiểm sát để thông báo bạn liên quan đến một vụ án và yêu cầu chuyển tiền “để xác minh…",
-      "contentHtml": "<p>Đối tượng lừa đảo thường giả danh cán bộ công an, viện kiểm sát để thông báo bạn liên quan đến một vụ án và yêu cầu chuyển tiền “để xác minh”.</p><p>Cơ quan Công an không làm việc qua điện thoại để yêu cầu chuyển tiền hay cung cấp mật khẩu. Hãy cúp máy, không làm theo hướng dẫn và báo ngay cho Công an địa phương.</p><p><em>Bài viết mẫu phục vụ trình diễn hệ thống — không phải tin chính thức.</em></p>",
-      "coverUrl": "/assets/demo/news-luadao.jpg",
-      "isPinned": true,
-      "daysAgo": 1,
-      "slug": "tin-mau-1"
-    },
-    {
-      "category": "Phòng chống lừa đảo trực tuyến",
-      "title": "Tuyệt đối không chia sẻ mã OTP cho bất kỳ ai",
-      "summary": "Mã OTP là lớp bảo vệ cuối cùng cho tài khoản ngân hàng và ví điện tử của bạn. Kể cả người tự xưng là nhân viên ngân hàng cũng không được hỏi…",
-      "contentHtml": "<p>Mã OTP là lớp bảo vệ cuối cùng cho tài khoản ngân hàng và ví điện tử của bạn. Kể cả người tự xưng là nhân viên ngân hàng cũng không được hỏi mã này.</p><p>Nếu lỡ cung cấp, hãy liên hệ ngay ngân hàng để khóa tài khoản và báo cho cơ quan Công an.</p><p><em>Bài viết mẫu phục vụ trình diễn hệ thống — không phải tin chính thức.</em></p>",
-      "coverUrl": "/assets/demo/news-luadao.jpg",
-      "isPinned": true,
-      "daysAgo": 3,
-      "slug": "tin-mau-2"
-    },
-    {
-      "category": "Phòng chống lừa đảo trực tuyến",
-      "title": "“Việc nhẹ lương cao” — chiêu lừa đảo việc làm online",
-      "summary": "Các lời mời làm nhiệm vụ trên mạng, nhận hoa hồng nhanh thường yêu cầu bạn nộp tiền trước hoặc chuyển tiền nhiều lần.",
-      "contentHtml": "<p>Các lời mời làm nhiệm vụ trên mạng, nhận hoa hồng nhanh thường yêu cầu bạn nộp tiền trước hoặc chuyển tiền nhiều lần.</p><p>Hãy kiểm tra thông tin doanh nghiệp, không chuyển tiền cho người lạ và trao đổi với người thân trước khi quyết định.</p><p><em>Bài viết mẫu phục vụ trình diễn hệ thống — không phải tin chính thức.</em></p>",
-      "coverUrl": "/assets/demo/news-luadao.jpg",
-      "isPinned": false,
+      "category": "Trật tự đô thị",
+      "title": "Ra quân cao điểm thiết lập trật tự đô thị, vỉa hè trên các tuyến phố chính",
+      "slug": "ra-quan-trat-tu-do-thi",
+      "summary": "UBND phường ra quân lập lại trật tự vỉa hè, lòng đường (nội dung mẫu).",
+      "contentHtml": "<p>[Nội dung mẫu — biên tập viên thay bằng tin thật.]</p>",
+      "coverUrl": "",
       "daysAgo": 5,
-      "slug": "tin-mau-3"
+      "isPinned": true
     },
     {
-      "category": "Phòng cháy chữa cháy",
-      "title": "Bảy việc cần làm để an toàn điện trong gia đình",
-      "summary": "Không dùng dây điện cũ, hở; không cắm nhiều thiết bị công suất lớn vào một ổ cắm; lắp aptomat chống giật, chống quá tải.",
-      "contentHtml": "<p>Không dùng dây điện cũ, hở; không cắm nhiều thiết bị công suất lớn vào một ổ cắm; lắp aptomat chống giật, chống quá tải.</p><p>Khi đi vắng lâu, hãy ngắt các thiết bị điện không cần thiết.</p><p><em>Bài viết mẫu phục vụ trình diễn hệ thống — không phải tin chính thức.</em></p>",
-      "coverUrl": "/assets/demo/news-pccc.jpg",
-      "isPinned": false,
-      "daysAgo": 7,
-      "slug": "tin-mau-4"
+      "category": "Chuyển đổi số",
+      "title": "Hướng dẫn người dân dùng VNeID, dịch vụ công trực tuyến tại tổ dân phố",
+      "slug": "huong-dan-vneid-dich-vu-cong",
+      "summary": "Hướng dẫn sử dụng VNeID và dịch vụ công (nội dung mẫu).",
+      "contentHtml": "<p>[Nội dung mẫu.]</p>",
+      "coverUrl": "",
+      "daysAgo": 3,
+      "isPinned": false
     },
     {
-      "category": "Phòng cháy chữa cháy",
-      "title": "Sử dụng bình gas an toàn",
-      "summary": "Kiểm tra van và dây dẫn thường xuyên, đặt bình ở nơi thoáng, khóa van sau khi dùng.",
-      "contentHtml": "<p>Kiểm tra van và dây dẫn thường xuyên, đặt bình ở nơi thoáng, khóa van sau khi dùng.</p><p>Khi nghi ngờ rò rỉ gas: không bật tắt điện, mở cửa cho thoáng và đưa bình ra nơi an toàn.</p><p><em>Bài viết mẫu phục vụ trình diễn hệ thống — không phải tin chính thức.</em></p>",
-      "coverUrl": "/assets/demo/news-pccc.jpg",
-      "isPinned": false,
-      "daysAgo": 9,
-      "slug": "tin-mau-5"
+      "category": "An ninh trật tự",
+      "title": "Cảnh báo thủ đoạn giả danh cơ quan nhà nước gọi điện yêu cầu cài ứng dụng",
+      "slug": "canh-bao-gia-danh-co-quan-nha-nuoc",
+      "summary": "Cảnh giác với cuộc gọi giả danh yêu cầu cài ứng dụng lạ (nội dung mẫu).",
+      "contentHtml": "<p>[Nội dung mẫu.]</p>",
+      "coverUrl": "",
+      "daysAgo": 2,
+      "isPinned": false
     },
     {
-      "category": "Phòng cháy chữa cháy",
-      "title": "Xây dựng phương án thoát nạn cho gia đình",
-      "summary": "Mỗi gia đình nên có ít nhất hai lối thoát, giữ lối thoát nạn không bị che chắn và thống nhất điểm tập trung.",
-      "contentHtml": "<p>Mỗi gia đình nên có ít nhất hai lối thoát, giữ lối thoát nạn không bị che chắn và thống nhất điểm tập trung.</p><p>Khi có cháy, gọi 114, che mũi miệng bằng khăn ướt và thoát ra ngoài, không quay lại lấy tài sản.</p><p><em>Bài viết mẫu phục vụ trình diễn hệ thống — không phải tin chính thức.</em></p>",
-      "coverUrl": "/assets/demo/news-pccc.jpg",
-      "isPinned": false,
-      "daysAgo": 11,
-      "slug": "tin-mau-6"
-    },
-    {
-      "category": "An toàn giao thông",
-      "title": "Đội mũ bảo hiểm đúng cách bảo vệ bạn và con trẻ",
-      "summary": "Mũ bảo hiểm cần vừa đầu, cài quai chắc chắn. Trẻ em cần mũ phù hợp kích cỡ.",
-      "contentHtml": "<p>Mũ bảo hiểm cần vừa đầu, cài quai chắc chắn. Trẻ em cần mũ phù hợp kích cỡ.</p><p>Đây là biện pháp đơn giản nhưng giảm đáng kể nguy cơ chấn thương sọ não khi xảy ra tai nạn.</p><p><em>Bài viết mẫu phục vụ trình diễn hệ thống — không phải tin chính thức.</em></p>",
-      "coverUrl": "/assets/demo/news-attt-1.jpg",
-      "isPinned": false,
-      "daysAgo": 13,
-      "slug": "tin-mau-7"
-    },
-    {
-      "category": "An toàn giao thông",
-      "title": "Đã uống rượu bia thì không lái xe",
-      "summary": "Rượu bia làm giảm khả năng phản xạ và phán đoán. Nếu đã uống, hãy nhờ người thân đón hoặc dùng phương tiện công cộng.",
-      "contentHtml": "<p>Rượu bia làm giảm khả năng phản xạ và phán đoán. Nếu đã uống, hãy nhờ người thân đón hoặc dùng phương tiện công cộng.</p><p>Hành vi vi phạm nồng độ cồn bị xử phạt nghiêm theo quy định của pháp luật.</p><p><em>Bài viết mẫu phục vụ trình diễn hệ thống — không phải tin chính thức.</em></p>",
-      "coverUrl": "/assets/demo/news-attt-2.jpg",
-      "isPinned": false,
-      "daysAgo": 15,
-      "slug": "tin-mau-8"
-    },
-    {
-      "category": "An toàn giao thông",
-      "title": "Quy tắc dừng, đỗ xe để không cản trở giao thông",
-      "summary": "Không dừng đỗ xe ở nơi có biển cấm, trước cổng trường, trên vỉa hè dành cho người đi bộ.",
-      "contentHtml": "<p>Không dừng đỗ xe ở nơi có biển cấm, trước cổng trường, trên vỉa hè dành cho người đi bộ.</p><p>Dừng đỗ đúng nơi quy định giúp đường phố thông thoáng và an toàn hơn.</p><p><em>Bài viết mẫu phục vụ trình diễn hệ thống — không phải tin chính thức.</em></p>",
-      "coverUrl": "/assets/demo/news-attt-1.jpg",
-      "isPinned": false,
-      "daysAgo": 17,
-      "slug": "tin-mau-9"
-    },
-    {
-      "category": "Cư trú & định danh điện tử",
-      "title": "Hướng dẫn cài đặt và dùng ứng dụng VNeID",
-      "summary": "Tải ứng dụng từ kho ứng dụng chính thức, đăng ký theo hướng dẫn và xác thực tài khoản theo yêu cầu.",
-      "contentHtml": "<p>Tải ứng dụng từ kho ứng dụng chính thức, đăng ký theo hướng dẫn và xác thực tài khoản theo yêu cầu.</p><p>Cần hỗ trợ, bạn có thể đến trụ sở Công an trong giờ làm việc hoặc gọi trực ban.</p><p><em>Bài viết mẫu phục vụ trình diễn hệ thống — không phải tin chính thức.</em></p>",
-      "coverUrl": "/assets/demo/news-cutru.jpg",
-      "isPinned": false,
-      "daysAgo": 19,
-      "slug": "tin-mau-10"
-    },
-    {
-      "category": "Cư trú & định danh điện tử",
-      "title": "Khai báo tạm trú, tạm vắng trực tuyến — tiết kiệm thời gian",
-      "summary": "Bạn có thể khai báo trực tuyến trên Cổng dịch vụ công mà không cần đến trụ sở.",
-      "contentHtml": "<p>Bạn có thể khai báo trực tuyến trên Cổng dịch vụ công mà không cần đến trụ sở.</p><p>Xem hướng dẫn và đường dẫn tại mục Dịch vụ hành chính trong ứng dụng.</p><p><em>Bài viết mẫu phục vụ trình diễn hệ thống — không phải tin chính thức.</em></p>",
-      "coverUrl": "/assets/demo/news-cutru.jpg",
-      "isPinned": false,
-      "daysAgo": 21,
-      "slug": "tin-mau-11"
-    },
-    {
-      "category": "Cư trú & định danh điện tử",
-      "title": "Những lưu ý khi cập nhật thông tin cư trú",
-      "summary": "Khi thay đổi nơi ở, hãy cập nhật thông tin cư trú đúng thời hạn để bảo đảm quyền lợi khi thực hiện các thủ tục hành chính.",
-      "contentHtml": "<p>Khi thay đổi nơi ở, hãy cập nhật thông tin cư trú đúng thời hạn để bảo đảm quyền lợi khi thực hiện các thủ tục hành chính.</p><p>Liên hệ Công an xã để được hướng dẫn chi tiết.</p><p><em>Bài viết mẫu phục vụ trình diễn hệ thống — không phải tin chính thức.</em></p>",
-      "coverUrl": "/assets/demo/news-cutru.jpg",
-      "isPinned": false,
-      "daysAgo": 23,
-      "slug": "tin-mau-12"
+      "category": "Môi trường",
+      "title": "Lịch thu gom rác và tổng vệ sinh môi trường cuối tuần theo khu vực",
+      "slug": "lich-thu-gom-rac-tong-ve-sinh",
+      "summary": "Lịch thu gom rác và tổng vệ sinh (nội dung mẫu).",
+      "contentHtml": "<p>[Nội dung mẫu.]</p>",
+      "coverUrl": "",
+      "daysAgo": 1,
+      "isPinned": false
     }
   ]
 }

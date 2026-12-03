@@ -1,6 +1,6 @@
 import { BadRequestException, Body, Controller, Delete, Get, Injectable, Param, Post, Put, Query, UseGuards } from '@nestjs/common';
-import { ADMIN_PERMISSIONS, officerSchema } from '@cas/shared';
-import { AdminGuard, Roles } from '../common/guards';
+import { officerSchema } from '@cas/shared';
+import { AdminGuard, Can } from '../common/guards';
 import { PrismaService } from '../common/prisma.service';
 import { pageParams, parseWith, toId } from '../common/zod';
 import { GeocodeService } from './geocode';
@@ -41,7 +41,7 @@ export class OfficersService {
 
 @Controller('admin/officers')
 @UseGuards(AdminGuard)
-@Roles(...ADMIN_PERMISSIONS.settings)
+@Can('officers', 'view')
 export class OfficersController {
   constructor(private prisma: PrismaService, private svc: OfficersService) {}
   @Get()
@@ -55,7 +55,7 @@ export class OfficersController {
     return { items, total, page, pageSize };
   }
   @Get(':id') one(@Param('id') id: string) { return this.prisma.officer.findUniqueOrThrow({ where: { id: toId(id) }, include }); }
-  @Post() create(@Body() b: unknown) { return this.svc.save(null, b); }
-  @Put(':id') update(@Param('id') id: string, @Body() b: unknown) { return this.svc.save(toId(id), b); }
-  @Delete(':id') async remove(@Param('id') id: string) { await this.prisma.officer.delete({ where: { id: toId(id) } }); return { ok: true }; }
+  @Post() @Can('officers', 'create') create(@Body() b: unknown) { return this.svc.save(null, b); }
+  @Put(':id') @Can('officers', 'edit') update(@Param('id') id: string, @Body() b: unknown) { return this.svc.save(toId(id), b); }
+  @Delete(':id') @Can('officers', 'edit') async remove(@Param('id') id: string) { await this.prisma.officer.delete({ where: { id: toId(id) } }); return { ok: true }; }
 }

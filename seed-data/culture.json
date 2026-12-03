@@ -1,0 +1,26 @@
+[
+  {
+    "name": "[Di tích lịch sử – văn hóa]",
+    "type": "Di tích",
+    "description": "Danh sách di tích trên địa bàn phường. [Nội dung giữ chỗ]",
+    "address": "",
+    "hamlet": "Ba Đình 1",
+    "sortOrder": 1
+  },
+  {
+    "name": "[Công viên trung tâm]",
+    "type": "Công viên",
+    "description": "Không gian công cộng, lịch sự kiện. [Nội dung giữ chỗ]",
+    "address": "",
+    "hamlet": "Lê Hoàn",
+    "sortOrder": 2
+  },
+  {
+    "name": "[Lễ hội đường phố cuối năm]",
+    "type": "Sự kiện",
+    "description": "Lịch sự kiện văn hóa trong năm. [Nội dung giữ chỗ]",
+    "address": "",
+    "hamlet": "",
+    "sortOrder": 3
+  }
+]

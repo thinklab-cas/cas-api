@@ -1,69 +1,64 @@
 {
   "sites": [
     {
-      "name": "Trụ sở chính",
-      "address": "Trụ sở Công an xã [TÊN XÃ], [Số nhà, thôn/đường], xã [TÊN XÃ]",
-      "description": "Đặt tại trụ sở Công an xã (tiếp dân, hướng dẫn thủ tục hành chính). Hỗ trợ thủ tục cấp, đổi căn cước, đăng ký xe. [Nội dung giữ chỗ]",
+      "name": "Bộ phận tiếp công dân UBND phường Hạc Thành",
+      "agency": "UBND",
+      "address": "Trụ sở UBND phường Hạc Thành [cập nhật số nhà, đường]",
+      "description": "Tiếp công dân giờ hành chính, thứ Hai đến thứ Sáu.",
       "sortOrder": 1
     },
     {
-      "name": "Cụm tiếp dân số 2",
-      "address": "[Địa chỉ cụm tiếp dân số 2], xã [TÊN XÃ]",
-      "description": "[Mô tả phạm vi phụ trách của cụm tiếp dân — nội dung giữ chỗ]",
+      "name": "Công an phường — Trụ sở chính",
+      "agency": "CA",
+      "address": "Đường Hà Văn Nho",
+      "description": "Tiếp công dân, trực ban 24/7. [Cần xác nhận lại địa chỉ trước khi chạy thật]",
       "sortOrder": 2
     },
     {
-      "name": "Cụm tiếp dân số 3",
-      "address": "[Địa chỉ cụm tiếp dân số 3], xã [TÊN XÃ]",
-      "description": "[Mô tả phạm vi phụ trách của cụm tiếp dân — nội dung giữ chỗ]",
+      "name": "Cụm tiếp dân số 2",
+      "agency": "CA",
+      "address": "04 Phan Chu Trinh",
+      "description": "Phụ trách: Điện Biên, Trường Thi, Phú Sơn, một phần Đông Thọ. [Cần xác nhận]",
       "sortOrder": 3
+    },
+    {
+      "name": "Cụm tiếp dân số 3",
+      "agency": "CA",
+      "address": "42 Nguyễn Sơn",
+      "description": "Phụ trách: Đông Vệ, Ngọc Trạo, Ba Đình, Đông Sơn, một phần An Hưng. [Cần xác nhận]",
+      "sortOrder": 4
+    },
+    {
+      "name": "Cụm tiếp dân số 4",
+      "agency": "CA",
+      "address": "13 Cột Cờ",
+      "description": "Xử lý vi phạm trật tự đô thị, hỗ trợ thủ tục. [Cần xác nhận]",
+      "sortOrder": 5
     }
   ],
   "regular": [
     {
+      "kind": "REGULAR",
+      "agency": "UBND",
       "title": "Tiếp dân thường xuyên",
-      "content": "Cán bộ trực ban tiếp công dân tại trụ sở Công an xã. Người dân mang theo giấy tờ tùy thân khi đến liên hệ. [Nội dung giữ chỗ]",
-      "daysText": "Thứ 2 - Thứ 6",
-      "timeText": "07:00 - 11:30 và 13:30 - 17:00",
-      "site": "Trụ sở chính"
+      "daysText": "Thứ 2 – Thứ 6",
+      "timeText": "Giờ hành chính",
+      "content": "Bộ phận tiếp công dân, UBND phường Hạc Thành",
+      "site": "Bộ phận tiếp công dân UBND phường Hạc Thành"
     }
   ],
   "leader": [
     {
-      "title": "Lãnh đạo tiếp dân",
-      "content": "Tiếp dân hằng tuần vào thứ 3 để giải quyết các vấn đề nóng trong đời sống, an ninh trật tự của người dân. [Nội dung giữ chỗ]",
-      "date": "2026-12-01",
-      "timeText": "08:00 - 10:30",
+      "kind": "LEADER",
+      "agency": "UBND",
+      "title": "Lãnh đạo tiếp dân định kỳ",
+      "date": "2099-01-01",
+      "daysAhead": 14,
+      "timeText": "08:00 – 10:30",
       "leaderName": "[Họ tên lãnh đạo]",
-      "leaderTitle": "[Cấp bậc] — Trưởng Công an xã",
-      "site": "Trụ sở chính"
-    },
-    {
-      "title": "Lãnh đạo tiếp dân",
-      "content": "Tiếp dân hằng tuần vào thứ 3 để giải quyết các vấn đề nóng trong đời sống, an ninh trật tự của người dân. [Nội dung giữ chỗ]",
-      "date": "2026-12-08",
-      "timeText": "08:00 - 10:30",
-      "leaderName": "[Họ tên lãnh đạo]",
-      "leaderTitle": "[Cấp bậc] — Trưởng Công an xã",
-      "site": "Trụ sở chính"
-    },
-    {
-      "title": "Lãnh đạo tiếp dân",
-      "content": "Tiếp dân hằng tuần vào thứ 3 để giải quyết các vấn đề nóng trong đời sống, an ninh trật tự của người dân. [Nội dung giữ chỗ]",
-      "date": "2026-12-15",
-      "timeText": "08:00 - 10:30",
-      "leaderName": "[Họ tên lãnh đạo]",
-      "leaderTitle": "[Cấp bậc] — Trưởng Công an xã",
-      "site": "Trụ sở chính"
-    },
-    {
-      "title": "Lãnh đạo tiếp dân",
-      "content": "Tiếp dân hằng tuần vào thứ 3 để giải quyết các vấn đề nóng trong đời sống, an ninh trật tự của người dân. [Nội dung giữ chỗ]",
-      "date": "2026-12-22",
-      "timeText": "08:00 - 10:30",
-      "leaderName": "[Họ tên lãnh đạo]",
-      "leaderTitle": "[Cấp bậc] — Trưởng Công an xã",
-      "site": "Trụ sở chính"
+      "leaderTitle": "[Chức danh lãnh đạo]",
+      "content": "Ngày tiếp dân định kỳ trong tháng · Trụ sở UBND",
+      "site": "Bộ phận tiếp công dân UBND phường Hạc Thành"
     }
   ]
 }

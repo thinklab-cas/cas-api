@@ -34,9 +34,34 @@ enum ScheduleKind {
 
 enum FeedbackStatus {
   NEW
+  RECEIVED
   PROCESSING
+  WAITING_REPLY
   REPLIED
   CLOSED
+}
+
+enum Priority {
+  NORMAL
+  PRIORITY
+  URGENT
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+}
+
+enum QuestionStatus {
+  PENDING
+  ANSWERED
+}
+
+enum BroadcastStatus {
+  DRAFT
+  SCHEDULED
+  SENT
 }
 
 enum NewsStatus {
@@ -62,6 +87,15 @@ model SiteSetting {
   mapCenterLat     Float    @default(21.0285)
   mapCenterLng     Float    @default(105.8542)
   mapZoom          Int      @default(14)
+  /// Thời hạn tiếp nhận phản ánh (giờ làm việc) và đơn vị nhận cảnh báo quá hạn
+  receiveHours     Int      @default(4)
+  escalateTo       String   @default("Báo lãnh đạo UBND phường")
+  /// Công tắc bảo vệ dữ liệu cá nhân {anonymousAllowed, maskPhone, logViews, retentionEnabled, retentionMonths}
+  privacy          Json     @default("{}")
+  /// Số liệu giới thiệu phường {population, area, ...}
+  facts            Json     @default("{}")
+  dvcUrl           String   @default("https://dichvucong.gov.vn")
+  dvcLookupUrl     String   @default("")
   /// Đã xác nhận thông tin đơn vị là thật (tắt cảnh báo giữ chỗ)
   confirmedAt      DateTime?
   updatedAt        DateTime @updatedAt
@@ -89,6 +123,10 @@ model HomeMenuItem {
   sortOrder    Int     @default(0)
   enabled      Boolean @default(true)
   isComingSoon Boolean @default(false)
+  /// Nhóm hiển thị trên trang chủ: services | security | explore | hidden
+  section      String  @default("services")
+  /// Khóa tính năng (FeatureFlag) quyết định ô có hiển thị không
+  featureKey   String  @default("")
 }
 
 model UtilityItem {
@@ -101,13 +139,22 @@ model UtilityItem {
 }
 
 model Hamlet {
-  id            Int       @id @default(autoincrement())
-  name          String    @unique
-  sortOrder     Int       @default(0)
-  enabled       Boolean   @default(true)
-  isPlaceholder Boolean   @default(false)
-  officers      Officer[]
-  citizens      Citizen[]
+  id             Int       @id @default(autoincrement())
+  name           String    @unique
+  /// Khu vực (phường/xã cũ)
+  area           String    @default("")
+  leaderName     String    @default("")
+  leaderPhone    String    @default("")
+  householdCount Int       @default(0)
+  sortOrder      Int       @default(0)
+  enabled        Boolean   @default(true)
+  isPlaceholder  Boolean   @default(false)
+  officers       Officer[]
+  citizens       Citizen[]
+  feedbacks      Feedback[]
+  staff          AdminUser[]
+  tasks          TaskTarget[]
+  cultureSites   CultureSite[]
 }
 
 model Officer {
@@ -166,6 +213,12 @@ model AdminService {
   qrUrl         String   @default("")
   attachmentName String  @default("")
   attachmentUrl String   @default("")
+  /// Lĩnh vực (Hộ tịch, Đất đai…), nơi nộp, thời gian, lệ phí, thành phần hồ sơ
+  field         String   @default("")
+  agency        String   @default("")
+  duration      String   @default("")
+  fee           String   @default("")
+  requirements  String   @default("")
   sortOrder     Int      @default(0)
   enabled       Boolean  @default(true)
   /// Đường dẫn/nội dung chưa được đơn vị xác nhận
@@ -199,6 +252,8 @@ model ReceptionSite {
   address       String              @default("")
   description   String              @default("")
   directionsUrl String              @default("")
+  /// Cơ quan tiếp dân: UBND | CA (Công an phường)
+  agency        String              @default("UBND")
   sortOrder     Int                 @default(0)
   enabled       Boolean             @default(true)
   isPlaceholder Boolean             @default(false)
@@ -220,9 +275,11 @@ model ReceptionSchedule {
   leaderTitle   String        @default("")
   siteId        Int?
   site          ReceptionSite? @relation(fields: [siteId], references: [id], onDelete: SetNull)
+  agency        String        @default("UBND")
   enabled       Boolean       @default(true)
   isPlaceholder Boolean       @default(false)
   updatedAt     DateTime      @updatedAt
+  appointments  Appointment[]
 
   @@index([kind, date])
 }
@@ -250,6 +307,11 @@ model Citizen {
 model FeedbackCategory {
   id        Int        @id @default(autoincrement())
   name      String     @unique
+  color     String     @default("#8a8f98")
+  /// Thời hạn xử lý (ngày)
+  slaDays   Int        @default(5)
+  /// Lĩnh vực chuyển Công an xử lý, UBND chỉ theo dõi
+  isPolice  Boolean    @default(false)
   sortOrder Int        @default(0)
   enabled   Boolean    @default(true)
   feedbacks Feedback[]
@@ -277,12 +339,28 @@ model Feedback {
   handledBy     AdminUser?           @relation(fields: [handledById], references: [id], onDelete: SetNull)
   /// Lần người dân xem phản hồi gần nhất
   citizenSeenAt DateTime?
+  priority      Priority             @default(NORMAL)
+  dueAt         DateTime?
+  /// Chủ trì / phối hợp (đơn vị hoặc cán bộ)
+  leadUnit      String               @default("")
+  coUnit        String               @default("")
+  contactName   String               @default("")
+  contactPhone  String               @default("")
+  receivedAt    DateTime?
+  doneAt        DateTime?
+  escalatedAt   DateTime?
+  rating        Int?
+  ratedAt       DateTime?
+  hamlet        Hamlet?              @relation(fields: [hamletId], references: [id], onDelete: SetNull)
+  events        FeedbackEvent[]
   attachments   FeedbackAttachment[]
   createdAt     DateTime             @default(now())
   updatedAt     DateTime             @updatedAt
 
   @@index([status, createdAt])
   @@index([citizenId])
+  @@index([hamletId])
+  @@index([dueAt])
 }
 
 model FeedbackAttachment {
@@ -315,6 +393,7 @@ model News {
   publishAt     DateTime?
   isPinned      Boolean      @default(false)
   isMock        Boolean      @default(false)
+  viewCount     Int          @default(0)
   authorId      Int?
   author        AdminUser?   @relation(fields: [authorId], references: [id], onDelete: SetNull)
   createdAt     DateTime     @default(now())
@@ -328,7 +407,13 @@ model AdminUser {
   username           String     @unique
   fullName           String
   passwordHash       String
+  /// Vai trò cũ (tương thích); quyền thực tế do roleDef quyết định (SUPER_ADMIN luôn toàn quyền)
   role               Role
+  roleDefId          Int?
+  roleDef            RoleDef?   @relation(fields: [roleDefId], references: [id], onDelete: SetNull)
+  /// Phạm vi dữ liệu theo tổ dân phố (khi vai trò có scope = HAMLET)
+  hamletId           Int?
+  hamlet             Hamlet?    @relation(fields: [hamletId], references: [id], onDelete: SetNull)
   active             Boolean    @default(true)
   mustChangePassword Boolean    @default(true)
   failedAttempts     Int        @default(0)
@@ -376,4 +461,211 @@ model GeocodeCache {
   lng         Float?
   displayName String   @default("")
   createdAt   DateTime @default(now())
+}
+
+// ================= Hạc Thành Số: mô-đun mới =================
+
+/// Khóa bật/tắt tính năng (Feature Toggle). Registry nằm ở shared/features.ts
+model FeatureFlag {
+  key         String   @id
+  enabled     Boolean
+  updatedById Int?
+  updatedAt   DateTime @updatedAt
+}
+
+/// Vai trò + ma trận quyền: { "<module>": ["view","create","edit","approve","export"] }
+model RoleDef {
+  id          Int         @id @default(autoincrement())
+  key         String      @unique
+  name        String
+  description String      @default("")
+  system      Boolean     @default(false)
+  /// ALL = toàn phường · HAMLET = chỉ dữ liệu tổ dân phố của tài khoản
+  scope       String      @default("ALL")
+  permissions Json
+  users       AdminUser[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Department {
+  id        Int     @id @default(autoincrement())
+  name      String  @unique
+  sortOrder Int     @default(0)
+  enabled   Boolean @default(true)
+}
+
+model FeedbackEvent {
+  id         Int      @id @default(autoincrement())
+  feedbackId Int
+  feedback   Feedback @relation(fields: [feedbackId], references: [id], onDelete: Cascade)
+  type       String
+  note       String   @default("")
+  byName     String   @default("")
+  createdAt  DateTime @default(now())
+
+  @@index([feedbackId])
+}
+
+model Task {
+  id          Int          @id @default(autoincrement())
+  title       String
+  category    String       @default("")
+  description String       @default("")
+  priority    Priority     @default(NORMAL)
+  fromDate    DateTime     @db.Date
+  toDate      DateTime     @db.Date
+  createdById Int?
+  targets     TaskTarget[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model TaskTarget {
+  id       Int       @id @default(autoincrement())
+  taskId   Int
+  task     Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  hamletId Int?
+  hamlet   Hamlet?   @relation(fields: [hamletId], references: [id], onDelete: Cascade)
+  /// Cán bộ/đơn vị (khi giao cho cán bộ thay vì tổ dân phố)
+  unitName String    @default("")
+  done     Boolean   @default(false)
+  doneAt   DateTime?
+  note     String    @default("")
+
+  @@index([taskId])
+}
+
+model Appointment {
+  id            Int               @id @default(autoincrement())
+  citizenId     Int?
+  purpose       String
+  preferredDate DateTime          @db.Date
+  session       String            @default("SANG")
+  name          String
+  phone         String
+  hamletId      Int?
+  scheduleId    Int?
+  schedule      ReceptionSchedule? @relation(fields: [scheduleId], references: [id], onDelete: SetNull)
+  status        AppointmentStatus @default(PENDING)
+  note          String            @default("")
+  confirmedAt   DateTime?
+  createdAt     DateTime          @default(now())
+
+  @@index([status, preferredDate])
+}
+
+model ServiceQuestion {
+  id         Int            @id @default(autoincrement())
+  citizenId  Int?
+  field      String         @default("")
+  question   String
+  phone      String         @default("")
+  status     QuestionStatus @default(PENDING)
+  answer     String         @default("")
+  answeredAt DateTime?
+  isPublic   Boolean        @default(false)
+  createdAt  DateTime       @default(now())
+}
+
+model Rating {
+  id        Int      @id @default(autoincrement())
+  citizenId Int?
+  stars     Int
+  field     String   @default("")
+  comment   String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model PledgeTemplate {
+  id            Int               @id @default(autoincrement())
+  title         String            @unique
+  audience      String            @default("")
+  content       String            @default("")
+  icon          String            @default("pen")
+  sortOrder     Int               @default(0)
+  enabled       Boolean           @default(true)
+  isPlaceholder Boolean           @default(false)
+  signatures    PledgeSignature[]
+}
+
+model PledgeSignature {
+  id            Int            @id @default(autoincrement())
+  templateId    Int
+  template      PledgeTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  citizenId     Int?
+  name          String
+  address       String
+  phone         String
+  /// Ảnh chữ ký (tệp trong /uploads)
+  signatureFile String         @default("")
+  createdAt     DateTime       @default(now())
+
+  @@index([templateId])
+}
+
+model Broadcast {
+  id             Int             @id @default(autoincrement())
+  title          String
+  content        String
+  /// null = toàn phường
+  targetHamletId Int?
+  status         BroadcastStatus @default(DRAFT)
+  scheduledAt    DateTime?
+  sentAt         DateTime?
+  recipientCount Int             @default(0)
+  createdById    Int?
+  reads          BroadcastRead[]
+  createdAt      DateTime        @default(now())
+
+  @@index([status, sentAt])
+}
+
+model BroadcastRead {
+  id          Int       @id @default(autoincrement())
+  broadcastId Int
+  broadcast   Broadcast @relation(fields: [broadcastId], references: [id], onDelete: Cascade)
+  citizenId   Int
+  readAt      DateTime  @default(now())
+
+  @@unique([broadcastId, citizenId])
+}
+
+model CultureSite {
+  id            Int      @id @default(autoincrement())
+  name          String
+  type          String   @default("Di tích")
+  description   String   @default("")
+  address       String   @default("")
+  hamletId      Int?
+  hamlet        Hamlet?  @relation(fields: [hamletId], references: [id], onDelete: SetNull)
+  imageUrl      String   @default("")
+  sortOrder     Int      @default(0)
+  enabled       Boolean  @default(true)
+  isPlaceholder Boolean  @default(false)
+}
+
+model Hotline {
+  id            Int     @id @default(autoincrement())
+  name          String
+  phone         String
+  note          String  @default("")
+  icon          String  @default("phone")
+  color         String  @default("c1")
+  sortOrder     Int     @default(0)
+  enabled       Boolean @default(true)
+  isPlaceholder Boolean @default(false)
+}
+
+model LegalDoc {
+  id        Int     @id @default(autoincrement())
+  title     String
+  summary   String  @default("")
+  url       String  @default("")
+  icon      String  @default("file")
+  color     String  @default("c2")
+  sortOrder Int     @default(0)
+  enabled   Boolean @default(true)
 }

@@ -1,38 +1,74 @@
 [
   {
-    "name": "Tổ dân cư số 1"
+    "name": "Tây Sơn 4",
+    "area": ""
   },
   {
-    "name": "Tổ dân cư số 2"
+    "name": "Đông Hương",
+    "area": "Đông Hương"
   },
   {
-    "name": "Tổ dân cư số 3"
+    "name": "Lê Hoàn",
+    "area": ""
   },
   {
-    "name": "Tổ dân cư số 4"
+    "name": "Tạnh Xá 1",
+    "area": ""
   },
   {
-    "name": "Tổ dân cư số 5"
+    "name": "Bắc Nam",
+    "area": ""
   },
   {
-    "name": "Tổ dân cư số 6"
+    "name": "Ba Đình 1",
+    "area": "Ba Đình"
   },
   {
-    "name": "Tổ dân cư số 7"
+    "name": "Đông Thọ",
+    "area": "Đông Thọ"
   },
   {
-    "name": "Tổ dân cư số 8"
+    "name": "Ngọc Trạo 3",
+    "area": "Ngọc Trạo"
   },
   {
-    "name": "Tổ dân cư số 9"
+    "name": "Trần Phú",
+    "area": ""
   },
   {
-    "name": "Tổ dân cư số 10"
+    "name": "Quảng Xá 3",
+    "area": ""
   },
   {
-    "name": "Tổ dân cư số 11"
+    "name": "Đông Phát 1",
+    "area": ""
   },
   {
-    "name": "Tổ dân cư số 12"
+    "name": "Đông Phát 2",
+    "area": ""
+  },
+  {
+    "name": "Đông Sơn 1",
+    "area": "Đông Sơn"
+  },
+  {
+    "name": "Phan Bội Châu",
+    "area": ""
+  },
+  {
+    "name": "Lê Văn Hưu",
+    "area": ""
+  },
+  {
+    "name": "Nam Thành",
+    "area": ""
+  },
+  {
+    "name": "Bắc Thành",
+    "area": ""
+  },
+  {
+    "name": "Phú Thọ 1",
+    "area": ""
   }
 ]

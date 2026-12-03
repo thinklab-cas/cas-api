@@ -1,5 +1,5 @@
 import { PrismaClient } from '@prisma/client';
-import { UNIT_DEFAULTS } from '@cas/shared';
+import { FEATURES, LEGACY_ROLE_PRESET, ROLE_PRESETS, UNIT_DEFAULTS } from '@cas/shared';
 import * as argon2 from 'argon2';
 import { randomBytes } from 'crypto';
 import { readFileSync } from 'fs';
@@ -23,15 +23,33 @@ export async function runSeed(prisma: PrismaClient, log: (m: string) => void = c
     create: {
       id: 1, unitType: UNIT_DEFAULTS.unitType, placeName: UNIT_DEFAULTS.placeName, address: UNIT_DEFAULTS.address, hotline: UNIT_DEFAULTS.hotline,
       slogan: UNIT_DEFAULTS.slogan, primaryColor: UNIT_DEFAULTS.primaryColor, workingHours: UNIT_DEFAULTS.workingHours, logoUrl: '/assets/placeholder/logo.svg',
-      addressIntro: 'Công an xã [TÊN XÃ] được thành lập và đi vào hoạt động theo chủ trương sắp xếp đơn vị hành chính. Với phương châm “Vì Nhân dân phục vụ”, cán bộ, chiến sĩ luôn tận tụy phục vụ Nhân dân. [Nội dung giữ chỗ]',
+      addressIntro: 'UBND phường Hạc Thành được thành lập từ 01/7/2025 trên cơ sở sắp xếp các phường trung tâm thành phố Thanh Hóa cũ; là trung tâm hành chính, kinh tế của tỉnh. [Nội dung cần xác nhận]',
+      facts: { population: '197.142', area: '24,63 km²', areaCount: '12', policePoints: '4', intro: 'Nguồn: báo chí sau sắp xếp ĐVHC 7/2025 — cần xác nhận số liệu chính thức.' },
+      privacy: { anonymousAllowed: true, maskPhone: true, logViews: true, retentionEnabled: false, retentionMonths: 24 },
       mapCenterLat: UNIT_DEFAULTS.mapCenter.lat, mapCenterLng: UNIT_DEFAULTS.mapCenter.lng, mapZoom: UNIT_DEFAULTS.mapCenter.zoom,
     },
   });
 
+  // --- Feature Toggle: tạo bản ghi cho mọi khóa registry (KHÔNG ghi đè lựa chọn đã có)
+  for (const d of FEATURES) await prisma.featureFlag.upsert({ where: { key: d.key }, update: {}, create: { key: d.key, enabled: d.defaultState === 'ON' } });
+
+  // --- Vai trò & ma trận quyền (không ghi đè ma trận đã chỉnh)
+  for (const r of ROLE_PRESETS)
+    await prisma.roleDef.upsert({ where: { key: r.key }, update: {}, create: { key: r.key, name: r.name, description: r.description, system: true, scope: r.scope, permissions: r.permissions as any } });
+  // Tài khoản cũ (chỉ có enum role) → gán vai trò hệ thống tương ứng
+  for (const [legacy, key] of Object.entries(LEGACY_ROLE_PRESET)) {
+    const rd = await prisma.roleDef.findUnique({ where: { key } });
+    if (rd) await prisma.adminUser.updateMany({ where: { role: legacy as any, roleDefId: null }, data: { roleDefId: rd.id } });
+  }
+  for (const d of load<any[]>('departments')) await prisma.department.upsert({ where: { name: d.name }, update: {}, create: d });
+
   for (const [i, h] of load<any[]>('hamlets').entries())
-    await prisma.hamlet.upsert({ where: { name: h.name }, update: {}, create: { name: h.name, sortOrder: i + 1, isPlaceholder: true } });
+    await prisma.hamlet.upsert({ where: { name: h.name }, update: {}, create: { name: h.name, area: h.area ?? '', sortOrder: i + 1, isPlaceholder: true } });
   for (const m of load<any[]>('menu'))
     await prisma.homeMenuItem.upsert({ where: { key: m.key }, update: {}, create: m });
+  // Ô cũ (bản Công an số) chưa có khóa tính năng → gắn khóa/nhóm mới; không đụng nhãn admin đã sửa
+  for (const m of load<any[]>('menu'))
+    await prisma.homeMenuItem.updateMany({ where: { key: m.key, featureKey: '' }, data: { featureKey: m.featureKey, section: m.section } });
   for (const u of load<any[]>('utilities'))
     await prisma.utilityItem.upsert({ where: { key: u.key }, update: {}, create: u });
   for (const b of load<any[]>('banners'))
@@ -62,9 +80,10 @@ export async function runSeed(prisma: PrismaClient, log: (m: string) => void = c
   }
   for (const kind of ['regular', 'leader'] as const)
     for (const s of rc[kind]) {
-      const { site, date, ...rest } = s;
+      const { site, date, daysAhead, ...rest } = s;
       const k = kind === 'regular' ? 'REGULAR' : 'LEADER';
-      const d = date ? new Date(`${date}T00:00:00.000Z`) : null;
+      const d = daysAhead != null ? new Date(new Date().toISOString().slice(0, 10) + 'T00:00:00.000Z') : date ? new Date(`${date}T00:00:00.000Z`) : null;
+      if (d && daysAhead != null) d.setUTCDate(d.getUTCDate() + daysAhead);
       await ensure(
         () => prisma.receptionSchedule.findFirst({ where: { kind: k, title: s.title, date: d } }),
         () => prisma.receptionSchedule.create({ data: { ...rest, kind: k, date: d, siteId: siteId[site] ?? null, isPlaceholder: true } }),
@@ -92,6 +111,19 @@ export async function runSeed(prisma: PrismaClient, log: (m: string) => void = c
       create: { title: n.title, slug: n.slug, summary: n.summary, contentHtml: cleanHtml(n.contentHtml), categoryId: catId[n.category], coverUrl: n.coverUrl, status: 'PUBLISHED', publishAt, isPinned: n.isPinned, isMock: true },
     });
   }
+
+  // --- Nội dung mới của Hạc Thành Số
+  for (const h of load<any[]>('hotlines'))
+    await ensure(() => prisma.hotline.findFirst({ where: { name: h.name } }), () => prisma.hotline.create({ data: h }));
+  for (const d of load<any[]>('legal-docs'))
+    await ensure(() => prisma.legalDoc.findFirst({ where: { title: d.title } }), () => prisma.legalDoc.create({ data: d }));
+  for (const c of load<any[]>('culture')) {
+    const { hamlet, ...rest } = c;
+    const hid = hamlet ? (await prisma.hamlet.findUnique({ where: { name: hamlet } }))?.id ?? null : null;
+    await ensure(() => prisma.cultureSite.findFirst({ where: { name: c.name } }), () => prisma.cultureSite.create({ data: { ...rest, hamletId: hid, isPlaceholder: true } }));
+  }
+  for (const p of load<any[]>('pledges'))
+    await prisma.pledgeTemplate.upsert({ where: { title: p.title }, update: {}, create: { ...p, isPlaceholder: true } });
 
   // Tài khoản quản trị khởi tạo — mật khẩu lấy từ biến môi trường, buộc đổi ở lần đăng nhập đầu.
   const username = (process.env.SEED_ADMIN_USERNAME ?? 'superadmin').toLowerCase();

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import {
+  PRIORITIES,
   FEEDBACK_STATUSES,
   GEOCODE_STATUSES,
   NEWS_STATUSES,
@@ -48,12 +49,16 @@ export const changePasswordSchema = z.object({ currentPassword: req(200), newPas
 export const adminUserCreateSchema = z.object({
   username: z.string().trim().min(3).max(60).regex(/^[a-zA-Z0-9._-]+$/, 'Chỉ gồm chữ, số, dấu . _ -'),
   fullName: req(120),
-  role: z.enum(ROLES),
+  role: z.enum(ROLES).optional(),
+  roleDefId: z.coerce.number().int().optional(),
+  hamletId: z.coerce.number().int().nullable().optional(),
   password: passwordRule,
 });
 export const adminUserUpdateSchema = z.object({
   fullName: req(120).optional(),
   role: z.enum(ROLES).optional(),
+  roleDefId: z.coerce.number().int().optional(),
+  hamletId: z.coerce.number().int().nullable().optional(),
   active: z.coerce.boolean().optional(),
   password: passwordRule.optional(),
 });
@@ -75,6 +80,24 @@ export const siteSettingSchema = z.object({
   mapCenterLat: z.coerce.number().min(-90).max(90),
   mapCenterLng: z.coerce.number().min(-180).max(180),
   mapZoom: z.coerce.number().int().min(3).max(19),
+  receiveHours: z.coerce.number().int().min(1).max(72).default(4),
+  escalateTo: str(200).default('Báo lãnh đạo UBND phường'),
+  privacy: z.object({
+    anonymousAllowed: z.boolean().default(true),
+    maskPhone: z.boolean().default(true),
+    logViews: z.boolean().default(true),
+    retentionEnabled: z.boolean().default(false),
+    retentionMonths: z.coerce.number().int().min(6).max(120).default(24),
+  }).default({}),
+  facts: z.object({
+    population: str(40).default(''),
+    area: str(40).default(''),
+    areaCount: str(40).default(''),
+    policePoints: str(40).default(''),
+    intro: str(2000).default(''),
+  }).default({}),
+  dvcUrl: optUrl,
+  dvcLookupUrl: optUrl,
 });
 export const bannerSchema = z.object({
   title: str(150).default(''),
@@ -85,6 +108,7 @@ export const bannerSchema = z.object({
 });
 export const menuItemSchema = z.object({
   label: req(60),
+  section: z.enum(['services', 'security', 'explore', 'hidden']).default('services'),
   description: str(120).default(''),
   icon: req(40),
   color: str(20).default('blue'),
@@ -92,7 +116,15 @@ export const menuItemSchema = z.object({
   enabled,
 });
 export const utilitySchema = z.object({ label: req(60), icon: req(40), sortOrder: sort, enabled });
-export const hamletSchema = z.object({ name: req(100), sortOrder: sort, enabled });
+export const hamletSchema = z.object({
+  name: req(100),
+  area: str(100).default(''),
+  leaderName: str(120).default(''),
+  leaderPhone: landlineOrMobile.default(''),
+  householdCount: z.coerce.number().int().min(0).max(100000).default(0),
+  sortOrder: sort,
+  enabled,
+});
 export const directorySchema = z.object({
   title: req(200),
   holderName: str(120).default(''),
@@ -108,6 +140,7 @@ export const timelineSchema = z.object({
   enabled,
 });
 export const receptionSiteSchema = z.object({
+  agency: z.enum(['UBND', 'CA']).default('UBND'),
   name: req(150),
   address: str(300).default(''),
   description: str(2000).default(''),
@@ -150,6 +183,11 @@ export const adminServiceSchema = z.object({
   qrUrl: optUrl,
   attachmentName: str(200).default(''),
   attachmentUrl: optUrl,
+  field: str(100).default(''),
+  agency: str(200).default(''),
+  duration: str(200).default(''),
+  fee: str(200).default(''),
+  requirements: str(5000).default(''),
   sortOrder: sort,
   enabled,
 });
@@ -165,13 +203,21 @@ export const receptionScheduleSchema = z
     leaderName: str(120).default(''),
     leaderTitle: str(120).default(''),
     siteId: z.coerce.number().int().nullable().optional(),
+    agency: z.enum(['UBND', 'CA']).default('UBND'),
     enabled,
   })
   .superRefine((v, ctx) => {
     if (v.kind === 'LEADER' && !v.date) ctx.addIssue({ code: 'custom', path: ['date'], message: 'Lịch lãnh đạo cần chọn ngày tiếp' });
     if (v.kind === 'REGULAR' && !v.daysText) ctx.addIssue({ code: 'custom', path: ['daysText'], message: 'Nhập ngày tiếp, ví dụ Thứ 2 - Thứ 6' });
   });
-export const feedbackCategorySchema = z.object({ name: req(100), sortOrder: sort, enabled });
+export const feedbackCategorySchema = z.object({
+  name: req(100),
+  color: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Màu dạng #RRGGBB').default('#8a8f98'),
+  slaDays: z.coerce.number().int().min(1).max(60).default(5),
+  isPolice: z.coerce.boolean().default(false),
+  sortOrder: sort,
+  enabled,
+});
 export const newsCategorySchema = z.object({ name: req(100), sortOrder: sort, enabled });
 export const newsSchema = z.object({
   categoryId: z.coerce.number().int(),
@@ -196,10 +242,13 @@ export const citizenProfileSchema = z.object({
   consent: z.literal(true, { errorMap: () => ({ message: 'Cần đồng ý để chúng tôi xử lý thông tin' }) }),
 });
 export const feedbackCreateSchema = z.object({
-  title: req(200, 'Vui lòng nhập tiêu đề'),
+  title: str(200).default(''),
+  contactName: str(120).default(''),
+  contactPhone: landlineOrMobile.default(''),
+  hamletId: z.coerce.number().int().nullable().optional(),
   categoryId: z.coerce.number().int().nullable().optional(),
   content: req(5000, 'Vui lòng mô tả nội dung'),
-  location: req(300, 'Vui lòng nhập địa điểm'),
+  location: str(300).default(''),
   lat: z.coerce.number().min(-90).max(90).nullable().optional(),
   lng: z.coerce.number().min(-180).max(180).nullable().optional(),
   isAnonymous: z.coerce.boolean().default(true),
@@ -209,4 +258,56 @@ export const feedbackUpdateSchema = z.object({
   status: z.enum(FEEDBACK_STATUSES).optional(),
   internalNote: str(3000).optional(),
   replyContent: str(5000).optional(),
+  leadUnit: str(200).optional(),
+  coUnit: str(200).optional(),
+  priority: z.enum(PRIORITIES).optional(),
+  categoryId: z.coerce.number().int().nullable().optional(),
 });
+
+
+/* ================= Hạc Thành Số ================= */
+export const departmentSchema = z.object({ name: req(150), sortOrder: sort, enabled });
+export const cultureSiteSchema = z.object({
+  name: req(200), type: str(60).default('Di tích'), description: str(3000).default(''), address: str(300).default(''),
+  hamletId: z.coerce.number().int().nullable().optional(), imageUrl: optUrl, sortOrder: sort, enabled,
+});
+export const hotlineSchema = z.object({
+  name: req(150), phone: landlineOrMobile.refine((v) => v !== '', 'Vui lòng nhập số điện thoại'), note: str(200).default(''),
+  icon: str(40).default('phone'), color: str(10).default('c1'), sortOrder: sort, enabled,
+});
+export const legalDocSchema = z.object({ title: req(250), summary: str(400).default(''), url: optUrl, icon: str(40).default('file'), color: str(10).default('c2'), sortOrder: sort, enabled });
+export const pledgeTemplateSchema = z.object({ title: req(250), audience: str(150).default(''), content: str(10000).default(''), icon: str(40).default('pen'), sortOrder: sort, enabled });
+export const taskSchema = z.object({
+  title: req(250), category: str(100).default(''), description: str(5000).default(''), priority: z.enum(PRIORITIES).default('NORMAL'),
+  fromDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Chọn ngày bắt đầu'), toDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Chọn ngày kết thúc'),
+  /** true = giao cho toàn bộ tổ dân phố đang bật */
+  allHamlets: z.coerce.boolean().default(false),
+  hamletIds: z.array(z.coerce.number().int()).default([]),
+  units: z.array(str(150)).default([]),
+}).superRefine((v, ctx) => {
+  if (v.toDate < v.fromDate) ctx.addIssue({ code: 'custom', path: ['toDate'], message: 'Ngày kết thúc phải sau ngày bắt đầu' });
+  if (!v.allHamlets && !v.hamletIds.length && !v.units.length) ctx.addIssue({ code: 'custom', path: ['hamletIds'], message: 'Chọn tổ dân phố hoặc cán bộ được giao' });
+});
+export const broadcastSchema = z.object({
+  title: req(200), content: req(5000), targetHamletId: z.coerce.number().int().nullable().optional(),
+  scheduledAt: z.string().datetime().nullable().optional(), sendNow: z.coerce.boolean().default(false),
+});
+export const appointmentCreateSchema = z.object({
+  purpose: req(200, 'Chọn nội dung cần làm việc'), preferredDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Chọn ngày mong muốn'),
+  session: z.enum(['SANG', 'CHIEU']).default('SANG'), name: req(120, 'Nhập họ tên'), phone: phoneReq, scheduleId: z.coerce.number().int().nullable().optional(),
+});
+export const questionCreateSchema = z.object({ field: str(100).default(''), question: req(2000, 'Nhập câu hỏi'), phone: landlineOrMobile.default('') });
+export const questionAnswerSchema = z.object({ answer: req(5000, 'Nhập câu trả lời'), isPublic: z.coerce.boolean().default(true) });
+export const ratingCreateSchema = z.object({ stars: z.coerce.number().int().min(1).max(5), field: str(100).default(''), comment: str(1000).default('') });
+export const feedbackRateSchema = z.object({ stars: z.coerce.number().int().min(1).max(5) });
+export const pledgeSignSchema = z.object({
+  name: req(120, 'Nhập họ tên'), address: req(300, 'Nhập địa chỉ / tổ dân phố'), phone: phoneReq,
+  agree: z.literal(true, { errorMap: () => ({ message: 'Cần xác nhận đã đọc và đồng ý nội dung cam kết' }) }),
+  /** Ảnh chữ ký dạng data URL PNG (vẽ trên màn hình) */
+  signature: z.string().max(400_000).optional().default(''),
+});
+export const roleDefSchema = z.object({
+  name: req(100), description: str(300).default(''), scope: z.enum(['ALL', 'HAMLET']).default('ALL'),
+  permissions: z.record(z.array(z.enum(['view', 'create', 'edit', 'approve', 'export']))),
+});
+export const featureToggleSchema = z.object({ enabled: z.coerce.boolean() });

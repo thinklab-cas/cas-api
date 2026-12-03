@@ -7,21 +7,36 @@ export const ROLE_LABEL: Record<Role, string> = {
   HANDLER: 'Xử lý phản ánh',
 };
 
-export const FEEDBACK_STATUSES = ['NEW', 'PROCESSING', 'REPLIED', 'CLOSED'] as const;
+export const FEEDBACK_STATUSES = ['NEW', 'RECEIVED', 'PROCESSING', 'WAITING_REPLY', 'REPLIED', 'CLOSED'] as const;
 export type FeedbackStatus = (typeof FEEDBACK_STATUSES)[number];
 export const FEEDBACK_STATUS_LABEL: Record<FeedbackStatus, string> = {
-  NEW: 'Mới',
+  NEW: 'Chờ tiếp nhận',
+  RECEIVED: 'Đã tiếp nhận',
   PROCESSING: 'Đang xử lý',
-  REPLIED: 'Đã trả lời',
+  WAITING_REPLY: 'Chờ phản hồi',
+  REPLIED: 'Hoàn thành',
   CLOSED: 'Đã đóng',
 };
-/** Chuyển trạng thái hợp lệ. */
+/** Màu hiển thị theo trạng thái (admin). */
+export const FEEDBACK_STATUS_COLOR: Record<FeedbackStatus, string> = { NEW: 'amber', RECEIVED: 'blue', PROCESSING: 'purple', WAITING_REPLY: 'teal', REPLIED: 'green', CLOSED: 'default' };
+/** Chuyển trạng thái hợp lệ (Hoàn thành = REPLIED, bắt buộc có nội dung phản hồi). */
 export const FEEDBACK_TRANSITIONS: Record<FeedbackStatus, FeedbackStatus[]> = {
-  NEW: ['PROCESSING', 'REPLIED', 'CLOSED'],
-  PROCESSING: ['REPLIED', 'CLOSED'],
+  NEW: ['RECEIVED', 'PROCESSING', 'CLOSED'],
+  RECEIVED: ['PROCESSING', 'CLOSED'],
+  PROCESSING: ['WAITING_REPLY', 'REPLIED', 'CLOSED'],
+  WAITING_REPLY: ['PROCESSING', 'REPLIED', 'CLOSED'],
   REPLIED: ['PROCESSING', 'CLOSED'],
   CLOSED: ['PROCESSING'],
 };
+/** Trạng thái chưa kết thúc (còn tính hạn xử lý). */
+export const FEEDBACK_OPEN: FeedbackStatus[] = ['NEW', 'RECEIVED', 'PROCESSING', 'WAITING_REPLY'];
+/** 4 bước hiển thị cho người dân (Mini App). */
+export const CITIZEN_STEP: Record<FeedbackStatus, number> = { NEW: 0, RECEIVED: 1, PROCESSING: 3, WAITING_REPLY: 3, REPLIED: 4, CLOSED: 4 };
+export const CITIZEN_STEP_LABEL = ['Đã gửi', 'Đã tiếp nhận', 'Đã chuyển xử lý', 'Đang xử lý', 'Đã hoàn thành'];
+
+export const PRIORITIES = ['NORMAL', 'PRIORITY', 'URGENT'] as const;
+export type PriorityLevel = (typeof PRIORITIES)[number];
+export const PRIORITY_LABEL: Record<PriorityLevel, string> = { NORMAL: 'Bình thường', PRIORITY: 'Ưu tiên', URGENT: 'Khẩn' };
 
 export const NEWS_STATUSES = ['DRAFT', 'PUBLISHED'] as const;
 export type NewsStatus = (typeof NEWS_STATUSES)[number];
@@ -32,14 +47,10 @@ export type ScheduleKind = (typeof SCHEDULE_KINDS)[number];
 export const GEOCODE_STATUSES = ['OK', 'MANUAL', 'FAILED', 'PENDING'] as const;
 export type GeocodeStatus = (typeof GEOCODE_STATUSES)[number];
 
-/** Khóa các ô chức năng trang chủ (tương ứng route mini app). */
+/** Khóa các ô chức năng trang chủ (trùng khóa FeatureFlag/route mini app). */
 export const MENU_KEYS = [
-  'officers',
-  'assistant',
-  'services',
-  'portal',
-  'reception',
-  'feedback',
+  'procedures', 'reception', 'broadcast', 'ratings', 'officers', 'hotlines', 'pledges', 'legal',
+  'hamlets', 'feedback', 'culture', 'about', 'faq',
 ] as const;
 export type MenuKey = (typeof MENU_KEYS)[number];
 

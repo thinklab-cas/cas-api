@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Trực ban Công an phường (24/7)",
+    "phone": "02373680008",
+    "note": "02373.680008",
+    "icon": "siren",
+    "color": "c1",
+    "sortOrder": 1,
+    "isPlaceholder": true
+  },
+  {
+    "name": "Văn phòng UBND phường",
+    "phone": "",
+    "note": "[Số điện thoại]",
+    "icon": "landmark",
+    "color": "c2",
+    "sortOrder": 2,
+    "isPlaceholder": true
+  },
+  {
+    "name": "Cảnh sát 113",
+    "phone": "113",
+    "note": "Khẩn cấp",
+    "icon": "car",
+    "color": "c4",
+    "sortOrder": 3,
+    "isPlaceholder": false
+  },
+  {
+    "name": "Cứu hỏa 114",
+    "phone": "114",
+    "note": "Khẩn cấp",
+    "icon": "flame",
+    "color": "c1",
+    "sortOrder": 4,
+    "isPlaceholder": false
+  },
+  {
+    "name": "Cấp cứu 115",
+    "phone": "115",
+    "note": "Khẩn cấp",
+    "icon": "medical",
+    "color": "c3",
+    "sortOrder": 5,
+    "isPlaceholder": false
+  }
+]

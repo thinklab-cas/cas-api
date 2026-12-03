@@ -10,6 +10,7 @@ import * as path from 'path';
 import sharp from 'sharp';
 import { AppConfig } from '../common/config';
 import { AdminGuard, CitizenGuard, ProfileCompleteGuard } from '../common/guards';
+import { Feature } from '../common/features.service';
 import { PrismaService } from '../common/prisma.service';
 
 /** Giao diện lưu trữ: mặc định đĩa cục bộ; có thể thay bằng S3. */
@@ -34,6 +35,14 @@ export function sniffImage(b: Buffer): 'jpeg' | 'png' | 'webp' | null {
 @Injectable()
 export class UploadsService {
   constructor(private prisma: PrismaService, private storage: LocalStorage) {}
+  /** Ảnh chữ ký (data URL PNG) → tệp trong /uploads, qua cùng quy trình kiểm tra/tái mã hóa. */
+  async saveDataUrl(dataUrl: string, kind: string): Promise<string> {
+    const m = /^data:image\/png;base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl);
+    if (!m) throw new BadRequestException({ code: 'BAD_FILE_TYPE', message: 'Chữ ký không hợp lệ' });
+    const buffer = Buffer.from(m[1], 'base64');
+    const r = await this.saveImage({ buffer, size: buffer.length } as Express.Multer.File, null, kind);
+    return r.url;
+  }
   async saveImage(file: Express.Multer.File | undefined, createdById: number | null, kind: string) {
     if (!file?.buffer?.length) throw new BadRequestException({ code: 'NO_FILE', message: 'Chưa chọn tệp ảnh' });
     if (file.size > UPLOAD_RULES.maxBytes) throw new BadRequestException({ code: 'FILE_TOO_LARGE', message: 'Ảnh quá lớn, tối đa 5MB' });

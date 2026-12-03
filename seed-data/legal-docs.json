@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Quy định về trật tự đô thị, sử dụng vỉa hè",
+    "summary": "Văn bản và hướng dẫn",
+    "icon": "file",
+    "color": "c2",
+    "sortOrder": 1
+  },
+  {
+    "title": "Nhận diện lừa đảo công nghệ cao",
+    "summary": "Cập nhật từ Công an phường",
+    "icon": "shield",
+    "color": "c1",
+    "sortOrder": 2
+  },
+  {
+    "title": "Bảo vệ dữ liệu cá nhân cho người dân",
+    "summary": "Quyền của bạn khi cung cấp thông tin",
+    "icon": "lock",
+    "color": "c5",
+    "sortOrder": 3
+  },
+  {
+    "title": "Quy định xây dựng, sửa chữa nhà ở",
+    "summary": "Thủ tục xin phép",
+    "icon": "hardhat",
+    "color": "c4",
+    "sortOrder": 4
+  }
+]

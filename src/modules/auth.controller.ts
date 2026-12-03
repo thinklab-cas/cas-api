@@ -55,7 +55,7 @@ export class AuthController {
     }
     await this.prisma.adminUser.update({ where: { id: u.id }, data: { failedAttempts: 0, lockedUntil: null, lastLoginAt: new Date() } });
     await this.audit.log({ userId: u.id, username: u.username, action: 'LOGIN', entity: 'auth', ip: req.ip });
-    return { ...(await this.issue(u)), user: this.me(u) };
+    return { ...(await this.issue(u)), user: await this.meOf(u.id) };
   }
 
   @Post('refresh')
@@ -68,7 +68,7 @@ export class AuthController {
     if (p.typ !== 'refresh' || !u || !u.active || u.refreshTokenHash !== sha(b.refreshToken)) {
       throw new UnauthorizedException({ code: 'UNAUTHENTICATED', message: 'Phiên đăng nhập đã hết hạn' });
     }
-    return { ...(await this.issue(u)), user: this.me(u) };
+    return { ...(await this.issue(u)), user: await this.meOf(u.id) };
   }
 
   @Post('logout')
@@ -100,7 +100,7 @@ export class AuthController {
     }
     await this.prisma.adminUser.update({ where: { id: u.id }, data: { passwordHash: await argon2.hash(b.newPassword), mustChangePassword: false } });
     await this.audit.log({ userId: u.id, username: u.username, action: 'CHANGE_PASSWORD', entity: 'auth', ip: req.ip });
-    return { ...(await this.issue(u)), user: { ...this.me(u), mustChangePassword: false } };
+    return { ...(await this.issue(u)), user: { ...(await this.meOf(u.id)), mustChangePassword: false } };
   }
 
   /** Người dân đăng nhập bằng Zalo: backend tự xác minh token với Zalo. */
@@ -118,7 +118,11 @@ export class AuthController {
     return { token, needsHamlet: c.hamletId == null };
   }
 
-  private me(u: { id: number; username: string; fullName: string; role: string; mustChangePassword: boolean }) {
-    return { id: u.id, username: u.username, fullName: u.fullName, role: u.role, mustChangePassword: u.mustChangePassword };
+  private async meOf(id: number) {
+    const u = await this.prisma.adminUser.findUniqueOrThrow({ where: { id }, include: { roleDef: true } });
+    return {
+      id: u.id, username: u.username, fullName: u.fullName, role: u.role, mustChangePassword: u.mustChangePassword,
+      roleName: u.roleDef?.name ?? '', perms: (u.roleDef?.permissions ?? {}) as Record<string, string[]>, scope: u.roleDef?.scope ?? 'ALL', hamletId: u.hamletId,
+    };
   }
 }

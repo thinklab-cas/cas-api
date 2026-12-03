@@ -24,6 +24,10 @@ export interface SettingPublic {
   mapCenterLng: number;
   mapZoom: number;
   hamletLabel: string;
+  dvcUrl: string;
+  dvcLookupUrl: string;
+  facts: { population: string; area: string; areaCount: string; policePoints: string; intro: string };
+  privacy: { anonymousAllowed: boolean };
 }
 export interface NewsItemDto {
   id: number;
@@ -40,7 +44,7 @@ export interface NewsItemDto {
 export interface HomeDto {
   setting: SettingPublic;
   banners: { id: number; title: string; imageUrl: string; linkUrl: string }[];
-  menu: { id: number; key: string; label: string; description: string; icon: string; color: string; isComingSoon: boolean }[];
+  menu: { id: number; key: string; label: string; description: string; icon: string; color: string; isComingSoon: boolean; section: string }[];
   utilities: { id: number; label: string; icon: string }[];
   news: NewsItemDto[];
 }
@@ -69,6 +73,7 @@ export interface CitizenMe {
   hamletName: string | null;
   profileComplete: boolean;
   unseenReplies: number;
+  unreadNotices: number;
 }
 export interface FeedbackDto {
   id: number;
@@ -78,6 +83,10 @@ export interface FeedbackDto {
   content: string;
   location: string;
   status: FeedbackStatus;
+  step: number;
+  field: { name: string; color: string } | null;
+  priority: string;
+  rating: number | null;
   replyContent: string;
   repliedAt: string | null;
   createdAt: string;

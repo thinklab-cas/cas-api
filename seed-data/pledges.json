@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Cam kết không lấn chiếm vỉa hè, lòng đường",
+    "audience": "Hộ kinh doanh mặt phố",
+    "icon": "store",
+    "content": "Tôi cam kết không lấn chiếm vỉa hè, lòng đường để kinh doanh, để xe, để vật dụng. [Nội dung mẫu — UBND phường cập nhật văn bản chính thức]",
+    "sortOrder": 1
+  },
+  {
+    "title": "Cam kết không sử dụng pháo nổ",
+    "audience": "Hộ gia đình",
+    "icon": "sparkle",
+    "content": "Tôi cam kết không mua bán, vận chuyển, tàng trữ, sử dụng pháo nổ. [Nội dung mẫu]",
+    "sortOrder": 2
+  },
+  {
+    "title": "Cam kết chấp hành an toàn giao thông",
+    "audience": "Học sinh, phụ huynh",
+    "icon": "car",
+    "content": "Tôi cam kết chấp hành các quy định về an toàn giao thông. [Nội dung mẫu]",
+    "sortOrder": 3
+  },
+  {
+    "title": "Cam kết an toàn PCCC",
+    "audience": "Cơ sở kinh doanh, nhà trọ",
+    "icon": "flame",
+    "content": "Tôi cam kết thực hiện đầy đủ các quy định về phòng cháy chữa cháy. [Nội dung mẫu]",
+    "sortOrder": 4
+  }
+]

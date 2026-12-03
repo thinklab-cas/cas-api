@@ -2,7 +2,7 @@ import { BadRequestException, Body, Controller, Get, Inject, Injectable, Logger,
 import { createHash } from 'crypto';
 import { z } from 'zod';
 import { AppConfig } from '../common/config';
-import { AdminGuard, Roles } from '../common/guards';
+import { AdminGuard, Can } from '../common/guards';
 import { PrismaService } from '../common/prisma.service';
 import { ZodPipe } from '../common/zod';
 
@@ -163,7 +163,7 @@ export class GeocodeService {
 
 @Controller('admin/geocode')
 @UseGuards(AdminGuard)
-@Roles('SUPER_ADMIN', 'ADMIN')
+@Can('officers', 'edit')
 export class GeocodeController {
   constructor(private svc: GeocodeService) {}
   /** Gợi ý địa chỉ như ô tìm kiếm Google Maps. Tham số lat/lng (tùy chọn) ưu tiên kết quả gần tâm bản đồ. */

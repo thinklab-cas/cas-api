@@ -1,50 +1,122 @@
 [
   {
-    "key": "officers",
-    "label": "Cảnh sát khu vực",
-    "description": "Xem và gọi cán bộ phụ trách khu vực của bạn",
-    "icon": "shield-check",
-    "color": "blue",
-    "sortOrder": 1
-  },
-  {
-    "key": "assistant",
-    "label": "Trợ lý ảo CAND",
-    "description": "Tìm câu trả lời cho các thắc mắc thường gặp",
-    "icon": "bot",
-    "color": "teal",
-    "sortOrder": 2
-  },
-  {
     "key": "services",
-    "label": "Dịch vụ hành chính",
-    "description": "Cư trú, đăng ký xe… làm trực tuyến",
-    "icon": "folder-open",
-    "color": "orange",
-    "sortOrder": 3
-  },
-  {
-    "key": "portal",
-    "label": "Cổng thông tin số",
-    "description": "Cơ cấu tổ chức, lịch sử, địa chỉ đơn vị",
-    "icon": "landmark",
-    "color": "indigo",
-    "sortOrder": 4
+    "label": "Thủ tục hành chính",
+    "description": "Tra cứu, nộp hồ sơ",
+    "icon": "folder",
+    "color": "c1",
+    "section": "services",
+    "featureKey": "procedures",
+    "sortOrder": 1
   },
   {
     "key": "reception",
     "label": "Lịch tiếp dân",
-    "description": "Biết khi nào, ở đâu có người tiếp",
-    "icon": "calendar-days",
-    "color": "green",
+    "description": "UBND và Công an",
+    "icon": "calendar",
+    "color": "c2",
+    "section": "services",
+    "featureKey": "reception",
+    "sortOrder": 2
+  },
+  {
+    "key": "broadcast",
+    "label": "Thông báo",
+    "description": "Từ UBND, tổ dân phố",
+    "icon": "bell",
+    "color": "c3",
+    "section": "services",
+    "featureKey": "broadcast",
+    "sortOrder": 3
+  },
+  {
+    "key": "ratings",
+    "label": "Ý kiến & đánh giá",
+    "description": "Mức độ hài lòng",
+    "icon": "star",
+    "color": "c4",
+    "section": "services",
+    "featureKey": "ratings",
+    "sortOrder": 4
+  },
+  {
+    "key": "assistant",
+    "label": "Trợ lý ảo",
+    "description": "Hỏi đáp thường gặp",
+    "icon": "help",
+    "color": "c5",
+    "section": "services",
+    "featureKey": "faq",
     "sortOrder": 5
   },
   {
-    "key": "feedback",
-    "label": "Phản ánh góp ý",
-    "description": "Gửi phản ánh kèm ảnh, theo dõi kết quả",
-    "icon": "message-square-text",
-    "color": "red",
+    "key": "officers",
+    "label": "Cảnh sát khu vực",
+    "description": "Bản đồ, gọi trực tiếp",
+    "icon": "officer",
+    "color": "c2",
+    "section": "security",
+    "featureKey": "officers",
     "sortOrder": 6
+  },
+  {
+    "key": "hotlines",
+    "label": "Đường dây nóng",
+    "description": "Trực ban 24/7",
+    "icon": "phone",
+    "color": "c1",
+    "section": "security",
+    "featureKey": "hotlines",
+    "sortOrder": 7
+  },
+  {
+    "key": "pledges",
+    "label": "Cam kết",
+    "description": "Ký cam kết trực tuyến",
+    "icon": "pen",
+    "color": "c5",
+    "section": "security",
+    "featureKey": "pledges",
+    "sortOrder": 8
+  },
+  {
+    "key": "legal",
+    "label": "Phổ biến pháp luật",
+    "description": "Văn bản, cảnh báo",
+    "icon": "scale",
+    "color": "c6",
+    "section": "security",
+    "featureKey": "legal",
+    "sortOrder": 9
+  },
+  {
+    "key": "culture",
+    "label": "Văn hóa – Du lịch",
+    "description": "Di tích, điểm đến",
+    "icon": "landmark",
+    "color": "c5",
+    "section": "explore",
+    "featureKey": "culture",
+    "sortOrder": 10
+  },
+  {
+    "key": "portal",
+    "label": "Giới thiệu phường",
+    "description": "Bộ máy, liên hệ",
+    "icon": "info",
+    "color": "c6",
+    "section": "explore",
+    "featureKey": "about",
+    "sortOrder": 11
+  },
+  {
+    "key": "feedback",
+    "label": "Phản ánh – kiến nghị",
+    "description": "Gửi phản ánh tới UBND phường",
+    "icon": "pen",
+    "color": "c1",
+    "section": "hidden",
+    "featureKey": "feedback",
+    "sortOrder": 12
   }
 ]
