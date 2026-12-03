@@ -41,6 +41,9 @@ export async function runSeed(prisma: PrismaClient, log: (m: string) => void = c
     const rd = await prisma.roleDef.findUnique({ where: { key } });
     if (rd) await prisma.adminUser.updateMany({ where: { role: legacy as any, roleDefId: null }, data: { roleDefId: rd.id } });
   }
+  // Nhãn mặc định cũ (chưa bị admin sửa) → nhãn mới của Hạc Thành Số
+  for (const [key, oldLabel, label, description] of [['services', 'Dịch vụ hành chính', 'Thủ tục hành chính', 'Tra cứu, nộp hồ sơ'], ['portal', 'Cổng thông tin số', 'Giới thiệu phường', 'Bộ máy, liên hệ'], ['assistant', 'Trợ lý ảo CAND', 'Trợ lý ảo', 'Hỏi đáp thường gặp'], ['feedback', 'Phản ánh góp ý', 'Phản ánh – kiến nghị', 'Gửi phản ánh tới UBND phường']])
+    await prisma.homeMenuItem.updateMany({ where: { key, label: oldLabel }, data: { label, description } });
   for (const d of load<any[]>('departments')) await prisma.department.upsert({ where: { name: d.name }, update: {}, create: d });
 
   for (const [i, h] of load<any[]>('hamlets').entries())
