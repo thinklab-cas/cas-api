@@ -3,7 +3,7 @@
 Mở địa chỉ trang quản trị do Thinklabs cung cấp → đăng nhập bằng tài khoản được cấp.
 
 ## Lần đầu đăng nhập
-Hệ thống yêu cầu **đổi mật khẩu** (≥ 10 ký tự, có chữ hoa, chữ thường, chữ số). Đăng nhập sai 5 lần sẽ bị khóa 15 phút.
+Hệ thống yêu cầu **đổi mật khẩu** (tối thiểu 8 ký tự). Đăng nhập sai 5 lần sẽ bị khóa 15 phút.
 
 ## Ai làm được gì
 | Vai trò | Làm được |

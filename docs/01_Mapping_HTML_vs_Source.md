@@ -1,8 +1,8 @@
-# 01 — Mapping HTML pitching (Hạc Thành Số) ↔ source code gốc (Công an số)
+# 01 — Mapping HTML pitching (Trường Lâm Số) ↔ source code gốc (Công an số)
 
 > Nguồn: `Update/hac-thanh-webadmin.html` (19 màn quản trị) và `Update/hac-thanh-miniapp.html` (31 màn Mini App). Đã đọc toàn bộ CSS/JS/dữ liệu minh họa của cả hai tệp.
 > Source gốc: 3 repo `cas-api`, `cas-admin`, `cas-mini-app` (kế thừa, không viết lại).
-> **Phát hiện then chốt:** HTML mới không chỉ là giao diện mới. Sản phẩm đổi trọng tâm từ "Cổng thông tin **Công an** xã" sang "Cổng thông tin số của **UBND phường Hạc Thành**" (Hạc Thành Số): có thêm quy trình xử lý phản ánh có hạn/leo thang, quản lý nhiệm vụ, lịch hẹn, hỏi đáp dịch vụ công, cam kết ký trực tuyến, thông báo broadcast, báo cáo theo tổ dân phố, phân quyền theo ma trận, và **bỏ việc thu CCCD** (nguyên tắc giảm thiểu dữ liệu).
+> **Phát hiện then chốt:** HTML mới không chỉ là giao diện mới. Sản phẩm đổi trọng tâm từ "Cổng thông tin **Công an** xã" sang "Cổng thông tin số của **UBND xã Trường Lâm**" (Trường Lâm Số): có thêm quy trình xử lý phản ánh có hạn/leo thang, quản lý nhiệm vụ, lịch hẹn, hỏi đáp dịch vụ công, cam kết ký trực tuyến, thông báo broadcast, báo cáo theo tổ dân phố, phân quyền theo ma trận, và **bỏ việc thu CCCD** (nguyên tắc giảm thiểu dữ liệu).
 
 Nhóm: **M** Matching · **U** Need Update · **N** New Feature · **H** Hidden Feature (giữ trong hệ thống, ẩn mặc định, bật lại được) · **X** Excluded.
 
@@ -74,4 +74,4 @@ Nhóm: **M** Matching · **U** Need Update · **N** New Feature · **H** Hidden 
 6. Xuất báo cáo Word: chưa làm; xuất Excel đã làm.
 7. "Tự xóa dữ liệu phản ánh đã đóng sau 24 tháng": có công tắc nhưng cần job chạy định kỳ → thực hiện bằng script `npm run retention` (không tự chạy nền).
 8. CSKV phụ trách theo TDP "lấy từ dữ liệu Công an": không có tích hợp; dùng liên kết Cán bộ ⇄ Tổ dân phố nhập tay đã có.
-9. Dữ liệu minh họa (tên người, SĐT, số lượng 2.023 người dùng…) trong HTML **không** đưa vào hệ thống thật; chỉ dùng tên địa danh (Hạc Thành, Thanh Hóa, các khu vực, tổ dân phố) và nội dung hướng dẫn.
+9. Dữ liệu minh họa (tên người, SĐT, số lượng 2.023 người dùng…) trong HTML **không** đưa vào hệ thống thật; chỉ dùng tên địa danh (Trường Lâm, Thanh Hóa, các khu vực, tổ dân phố) và nội dung hướng dẫn.

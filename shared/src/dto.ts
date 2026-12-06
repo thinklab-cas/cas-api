@@ -69,6 +69,8 @@ export interface CitizenMe {
   phone: string;
   nationalIdMasked: string;
   address: string;
+  /** YYYY-MM-DD */
+  birthDate: string | null;
   hamletId: number | null;
   hamletName: string | null;
   profileComplete: boolean;

@@ -1,6 +1,6 @@
 [
   {
-    "name": "Trực ban Công an phường (24/7)",
+    "name": "Trực ban Công an xã (24/7)",
     "phone": "02373680008",
     "note": "02373.680008",
     "icon": "siren",
@@ -9,7 +9,7 @@
     "isPlaceholder": true
   },
   {
-    "name": "Văn phòng UBND phường",
+    "name": "Văn phòng UBND xã",
     "phone": "",
     "note": "[Số điện thoại]",
     "icon": "landmark",

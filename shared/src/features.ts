@@ -1,7 +1,7 @@
 /**
  * REGISTRY TÍNH NĂNG (Feature Toggle) — nguồn sự thật dùng chung cho API, Admin và Mini App.
  * - Mỗi khóa tương ứng một bản ghi `FeatureFlag` (bật/tắt do SUPER_ADMIN, trang "Quản lý tính năng hệ thống").
- * - `defaultState: 'ON'`  = thuộc phạm vi bộ HTML pitching Hạc Thành Số, bật mặc định.
+ * - `defaultState: 'ON'`  = thuộc phạm vi bộ HTML pitching Trường Lâm Số, bật mặc định.
  *   `defaultState: 'HIDDEN'` = tính năng của bản Công an số cũ, KHÔNG nằm trong pitching mới: ẩn mặc định, không xóa, kích hoạt lại được.
  * - Foodtour, OCOP: bị loại khỏi phạm vi, CỐ Ý không có trong registry.
  * - `locked`: lõi hệ thống, không cho tắt.
@@ -25,7 +25,7 @@ export interface FeatureDef {
 const F = (key: string, label: string, description: string, group: string, surfaces: FeatureDef['surfaces'], extra: Partial<FeatureDef> = {}): FeatureDef =>
   ({ key, label, description, group, surfaces, defaultState: 'ON', ...extra });
 
-export const FEATURE_GROUPS = ['Điều hành', 'Tương tác người dân', 'An ninh trật tự', 'Khám phá Hạc Thành', 'Địa bàn & tổ chức', 'Hệ thống', 'Tính năng cũ (ẩn mặc định)'] as const;
+export const FEATURE_GROUPS = ['Điều hành', 'Tương tác người dân', 'An ninh trật tự', 'Khám phá Trường Lâm', 'Địa bàn & tổ chức', 'Hệ thống', 'Tính năng cũ (ẩn mặc định)'] as const;
 
 export const FEATURES: FeatureDef[] = [
   // ----- Điều hành
@@ -45,17 +45,17 @@ export const FEATURES: FeatureDef[] = [
   F('ratings', 'Ý kiến & đánh giá', 'Mức độ hài lòng của người dân', 'Tương tác người dân', ['admin', 'api', 'mini']),
   F('pledges', 'Cam kết', 'Mẫu cam kết và bản ký của người dân, hộ kinh doanh', 'Tương tác người dân', ['admin', 'api', 'mini']),
   F('tasks', 'Quản lý nhiệm vụ', 'Nhiệm vụ giao cho tổ dân phố và cán bộ', 'Tương tác người dân', ['admin', 'api']),
-  F('broadcast', 'Thông báo Broadcast', 'Gửi thông báo toàn phường hoặc theo tổ dân phố', 'Tương tác người dân', ['admin', 'api', 'mini']),
+  F('broadcast', 'Thông báo Broadcast', 'Gửi thông báo toàn xã hoặc theo tổ dân phố', 'Tương tác người dân', ['admin', 'api', 'mini']),
   // ----- An ninh trật tự
   F('officers', 'Cảnh sát khu vực', 'Bản đồ, danh sách và liên hệ cán bộ CSKV', 'An ninh trật tự', ['admin', 'api', 'mini']),
   F('hotlines', 'Đường dây nóng', 'Số điện thoại trực ban và khẩn cấp', 'An ninh trật tự', ['admin', 'api', 'mini']),
   F('legal', 'Phổ biến pháp luật', 'Văn bản, cảnh báo, hướng dẫn', 'An ninh trật tự', ['admin', 'api', 'mini']),
   // ----- Khám phá
-  F('culture', 'Văn hóa – Du lịch', 'Di tích, công viên, lễ hội, sự kiện', 'Khám phá Hạc Thành', ['admin', 'api', 'mini']),
+  F('culture', 'Văn hóa – Du lịch', 'Di tích, công viên, lễ hội, sự kiện', 'Khám phá Trường Lâm', ['admin', 'api', 'mini']),
   // ----- Địa bàn & tổ chức
   F('hamlets', 'Tổ dân phố', 'Danh sách tổ, tổ trưởng, CSKV phụ trách, số hộ', 'Địa bàn & tổ chức', ['admin', 'api', 'mini']),
   F('map', 'Bản đồ khu vực', 'Bản đồ điểm phản ánh theo lĩnh vực', 'Địa bàn & tổ chức', ['admin', 'api']),
-  F('about', 'Giới thiệu phường', 'Bộ máy, số liệu, liên hệ', 'Địa bàn & tổ chức', ['admin', 'api', 'mini']),
+  F('about', 'Giới thiệu xã', 'Bộ máy, số liệu, liên hệ', 'Địa bàn & tổ chức', ['admin', 'api', 'mini']),
   // ----- Hệ thống
   F('accounts', 'Tài khoản & phân quyền', 'Vai trò và ma trận quyền', 'Hệ thống', ['admin', 'api'], { locked: true }),
   F('audit', 'Lịch sử hoạt động', 'Nhật ký thao tác, xem dữ liệu cá nhân, xuất dữ liệu', 'Hệ thống', ['admin', 'api'], { locked: true }),

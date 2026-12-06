@@ -40,11 +40,7 @@ const landlineOrMobile = z
 
 /* ---------- Xác thực admin ---------- */
 export const loginSchema = z.object({ username: req(60), password: req(200) });
-export const passwordRule = z
-  .string()
-  .min(10, 'Mật khẩu tối thiểu 10 ký tự')
-  .max(200)
-  .refine((v) => /[a-z]/.test(v) && /[A-Z]/.test(v) && /\d/.test(v), 'Cần có chữ hoa, chữ thường và chữ số');
+export const passwordRule = z.string().min(8, 'Mật khẩu tối thiểu 8 ký tự').max(200);
 export const changePasswordSchema = z.object({ currentPassword: req(200), newPassword: passwordRule });
 export const adminUserCreateSchema = z.object({
   username: z.string().trim().min(3).max(60).regex(/^[a-zA-Z0-9._-]+$/, 'Chỉ gồm chữ, số, dấu . _ -'),
@@ -81,7 +77,7 @@ export const siteSettingSchema = z.object({
   mapCenterLng: z.coerce.number().min(-180).max(180),
   mapZoom: z.coerce.number().int().min(3).max(19),
   receiveHours: z.coerce.number().int().min(1).max(72).default(4),
-  escalateTo: str(200).default('Báo lãnh đạo UBND phường'),
+  escalateTo: str(200).default('Báo lãnh đạo UBND xã'),
   privacy: z.object({
     anonymousAllowed: z.boolean().default(true),
     maskPhone: z.boolean().default(true),
@@ -235,11 +231,12 @@ export const zaloLoginSchema = z.object({ accessToken: req(4000), name: str(120)
 export const hamletSelectSchema = z.object({ hamletId: z.coerce.number().int({ message: 'Vui lòng chọn tổ dân cư' }) });
 export const citizenProfileSchema = z.object({
   fullName: req(120, 'Vui lòng nhập họ và tên'),
-  phone: phoneReq,
-  nationalId: z.string().trim().regex(NATIONAL_ID_RE, 'Số CCCD gồm 12 chữ số'),
+  birthDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Vui lòng chọn ngày sinh')
+    .refine((v) => { const d = new Date(`${v}T00:00:00Z`); return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v && v >= '1900-01-01' && d.getTime() <= Date.now(); }, 'Ngày sinh không hợp lệ'),
   hamletId: z.coerce.number().int({ message: 'Vui lòng chọn tổ dân cư' }),
   address: req(300, 'Vui lòng nhập địa chỉ'),
-  consent: z.literal(true, { errorMap: () => ({ message: 'Cần đồng ý để chúng tôi xử lý thông tin' }) }),
 });
 export const feedbackCreateSchema = z.object({
   title: str(200).default(''),
@@ -265,7 +262,7 @@ export const feedbackUpdateSchema = z.object({
 });
 
 
-/* ================= Hạc Thành Số ================= */
+/* ================= Trường Lâm Số ================= */
 export const departmentSchema = z.object({ name: req(150), sortOrder: sort, enabled });
 export const cultureSiteSchema = z.object({
   name: req(200), type: str(60).default('Di tích'), description: str(3000).default(''), address: str(300).default(''),
@@ -301,7 +298,7 @@ export const questionAnswerSchema = z.object({ answer: req(5000, 'Nhập câu tr
 export const ratingCreateSchema = z.object({ stars: z.coerce.number().int().min(1).max(5), field: str(100).default(''), comment: str(1000).default('') });
 export const feedbackRateSchema = z.object({ stars: z.coerce.number().int().min(1).max(5) });
 export const pledgeSignSchema = z.object({
-  name: req(120, 'Nhập họ tên'), address: req(300, 'Nhập địa chỉ / tổ dân phố'), phone: phoneReq,
+  name: str(120).default(''), address: str(300).default(''),
   agree: z.literal(true, { errorMap: () => ({ message: 'Cần xác nhận đã đọc và đồng ý nội dung cam kết' }) }),
   /** Ảnh chữ ký dạng data URL PNG (vẽ trên màn hình) */
   signature: z.string().max(400_000).optional().default(''),

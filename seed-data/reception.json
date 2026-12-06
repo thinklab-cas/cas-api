@@ -1,14 +1,14 @@
 {
   "sites": [
     {
-      "name": "Bộ phận tiếp công dân UBND phường Hạc Thành",
+      "name": "Bộ phận tiếp công dân UBND xã Trường Lâm",
       "agency": "UBND",
-      "address": "Trụ sở UBND phường Hạc Thành [cập nhật số nhà, đường]",
+      "address": "Trụ sở UBND xã Trường Lâm [cập nhật số nhà, đường]",
       "description": "Tiếp công dân giờ hành chính, thứ Hai đến thứ Sáu.",
       "sortOrder": 1
     },
     {
-      "name": "Công an phường — Trụ sở chính",
+      "name": "Công an xã — Trụ sở chính",
       "agency": "CA",
       "address": "Đường Hà Văn Nho",
       "description": "Tiếp công dân, trực ban 24/7. [Cần xác nhận lại địa chỉ trước khi chạy thật]",
@@ -43,8 +43,8 @@
       "title": "Tiếp dân thường xuyên",
       "daysText": "Thứ 2 – Thứ 6",
       "timeText": "Giờ hành chính",
-      "content": "Bộ phận tiếp công dân, UBND phường Hạc Thành",
-      "site": "Bộ phận tiếp công dân UBND phường Hạc Thành"
+      "content": "Bộ phận tiếp công dân, UBND xã Trường Lâm",
+      "site": "Bộ phận tiếp công dân UBND xã Trường Lâm"
     }
   ],
   "leader": [
@@ -58,7 +58,7 @@
       "leaderName": "[Họ tên lãnh đạo]",
       "leaderTitle": "[Chức danh lãnh đạo]",
       "content": "Ngày tiếp dân định kỳ trong tháng · Trụ sở UBND",
-      "site": "Bộ phận tiếp công dân UBND phường Hạc Thành"
+      "site": "Bộ phận tiếp công dân UBND xã Trường Lâm"
     }
   ]
 }

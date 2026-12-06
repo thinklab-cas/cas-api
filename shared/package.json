@@ -14,7 +14,7 @@
     }
   },
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
+    "build": "node scripts/fs.cjs clean && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node scripts/fs.cjs mark-cjs",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

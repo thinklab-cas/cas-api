@@ -229,7 +229,7 @@ describe('CRUD nội dung', () => {
     await http().put('/api/admin/settings').set(bearer(tok.editor1)).send({ ...form }).expect(403);
     await http().put('/api/admin/settings').set(bearer(tok.admin1)).send({ ...form, placeName: 'Thử Nghiệm', receiveHours: 6, privacy: { ...form.privacy, maskPhone: true } }).expect(200);
     const home = await http().get('/api/public/home').expect(200);
-    expect(home.body.setting.unitName).toBe('UBND phường Thử Nghiệm');
+    expect(home.body.setting.unitName).toBe('UBND xã Thử Nghiệm');
     expect(home.body.setting.hamletLabel).toBe('Tổ dân phố');
     const d = await http().get('/api/admin/dashboard').set(bearer(tok.admin1)).expect(200);
     expect(d.body.todo.some((t: any) => t.key === 'unit')).toBe(false);
@@ -362,7 +362,7 @@ describe('Tải ảnh lên', () => {
 });
 
 
-describe('Người dân & phản ánh (Hạc Thành Số: không bắt buộc hồ sơ/CCCD)', () => {
+describe('Người dân & phản ánh (Trường Lâm Số: không bắt buộc hồ sơ/CCCD)', () => {
   let ct: string; let hamletId: number; let fbId: number; let catId: number; let policeCatId: number;
   beforeAll(async () => {
     ct = await citizenLogin('c1');
@@ -579,7 +579,7 @@ describe('Lịch hẹn · Hỏi đáp dịch vụ công · Đánh giá · Cam k�
   let ct: string;
   beforeAll(async () => { ct = await citizenLogin('eng1'); });
   it('đặt lịch hẹn → cán bộ xác nhận (cần quyền Duyệt)', async () => {
-    await http().post('/api/me/appointments').set(bearer(ct)).send({ purpose: 'Gặp lãnh đạo phường', preferredDate: '2099-02-02', name: '', phone: 'abc' }).expect(400);
+    await http().post('/api/me/appointments').set(bearer(ct)).send({ purpose: 'Gặp lãnh đạo xã', preferredDate: '2099-02-02', name: '', phone: 'abc' }).expect(400);
     const a = await http().post('/api/me/appointments').set(bearer(ct)).send({ purpose: 'Đăng ký khai sinh', preferredDate: '2099-02-02', session: 'CHIEU', name: 'Phạm Thị Hẹn', phone: '0912345671' }).expect(201);
     const l = await http().get('/api/admin/appointments?status=PENDING').set(bearer(tok.admin1)).expect(200);
     const row = l.body.items.find((x: any) => x.id === a.body.id);
@@ -629,14 +629,14 @@ describe('Lịch hẹn · Hỏi đáp dịch vụ công · Đánh giá · Cam k�
 });
 
 describe('Thông báo Broadcast', () => {
-  it('toàn phường / theo tổ dân phố / hẹn giờ; người dân chỉ thấy thông báo của mình; đánh dấu đã đọc', async () => {
+  it('toàn xã / theo tổ dân phố / hẹn giờ; người dân chỉ thấy thông báo của mình; đánh dấu đã đọc', async () => {
     const hs = (await http().get('/api/public/hamlets')).body.items;
     const a = await citizenLogin('bc1'); const b = await citizenLogin('bc2');
     await http().patch('/api/me/hamlet').set(bearer(a)).send({ hamletId: hs[0].id }).expect(200);
     await http().patch('/api/me/hamlet').set(bearer(b)).send({ hamletId: hs[1].id }).expect(200);
     await http().post('/api/admin/broadcasts').set(bearer(tok.editor1)).send({ title: 'x', content: 'y', sendNow: true }).expect(403);
     await http().post('/api/admin/broadcasts').set(bearer(tok.admin1)).send({ title: '', content: 'y' }).expect(400);
-    const all = await http().post('/api/admin/broadcasts').set(bearer(tok.admin1)).send({ title: 'Lịch tổng vệ sinh', content: 'Toàn phường', sendNow: true }).expect(201);
+    const all = await http().post('/api/admin/broadcasts').set(bearer(tok.admin1)).send({ title: 'Lịch tổng vệ sinh', content: 'Toàn xã', sendNow: true }).expect(201);
     expect(all.body.recipientCount).toBeGreaterThanOrEqual(2);
     await http().post('/api/admin/broadcasts').set(bearer(tok.admin1)).send({ title: 'Họp tổ', content: 'Chỉ tổ 1', targetHamletId: hs[0].id, sendNow: true }).expect(201);
     const future = await http().post('/api/admin/broadcasts').set(bearer(tok.admin1)).send({ title: 'Hẹn giờ', content: 'Chưa tới giờ', scheduledAt: new Date(Date.now() + 86400_000).toISOString() }).expect(201);

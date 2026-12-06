@@ -101,7 +101,7 @@
   },
   {
     "key": "portal",
-    "label": "Giới thiệu phường",
+    "label": "Giới thiệu xã",
     "description": "Bộ máy, liên hệ",
     "icon": "info",
     "color": "c6",
@@ -112,7 +112,7 @@
   {
     "key": "feedback",
     "label": "Phản ánh – kiến nghị",
-    "description": "Gửi phản ánh tới UBND phường",
+    "description": "Gửi phản ánh tới UBND xã",
     "icon": "pen",
     "color": "c1",
     "section": "hidden",

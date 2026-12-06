@@ -18,7 +18,7 @@ Quy ước thư mục gốc ảnh: `Mẫu tham khảo sản phẩm zalo mini app
 ### 1.1 + 1.2 — `1. trang chủ/1.1.png`, `1.2.png` — Trang chủ (hai lát cắt liên tiếp, ghép thành một màn hình)
 Từ trên xuống:
 1. Thanh trạng thái hệ thống Zalo (nút "•••" và "✕" của Zalo ở góc phải).
-2. **Header đơn vị:** logo huy hiệu Công an + "Công an phường Hạc Thành" **[ĐẶC THÙ MẪU]** + địa chỉ "Đường Hà Văn Nho, phường Hạc Thành, Tỉnh Thanh Hóa" **[ĐẶC THÙ MẪU]**. Nền xanh lá đậm.
+2. **Header đơn vị:** logo huy hiệu Công an + "Công an xã Trường Lâm" **[ĐẶC THÙ MẪU]** + địa chỉ "Đường Hà Văn Nho, xã Trường Lâm, Tỉnh Thanh Hóa" **[ĐẶC THÙ MẪU]**. Nền xanh lá đậm.
 3. **Slider banner** (ảnh lớn bo góc, 5 chấm phân trang; ảnh thực tế của đơn vị mẫu — không dùng lại).
 4. **Khẩu hiệu** trong thẻ màu kem có hai ngôi sao: "KỶ LUẬT NHẤT - TRUNG THÀNH NHẤT - GẦN DÂN NHẤT".
 5. **Lưới chức năng 3×2** (thẻ xanh mờ, icon 3D + nhãn 2 dòng): Cảnh sát khu vực · Trợ lý ảo CAND · Dịch vụ hành chính · Cổng thông tin số · Lịch tiếp dân · Phản ánh góp ý.
@@ -40,7 +40,7 @@ Từ trên xuống:
 
 ## 3. Trợ lý ảo CAND
 ### 3.0 — `3. Trợ lý ảo CAND/3.0.png`
-- Giao diện **chat**: header "Trợ lý ảo CAND" + trạng thái "● Đang hoạt động" + avatar; bong bóng người dùng (xanh): "Trụ sở tiếp dân phường Hạc Thành ở đâu?" [ĐẶC THÙ MẪU]; bong bóng thử "Fvvgh"; bong bóng bot: "Không thể xử lý yêu cầu lúc này. Vui lòng thử lại sau."; ô nhập "Nhập câu hỏi của bạn" + nút gửi.
+- Giao diện **chat**: header "Trợ lý ảo CAND" + trạng thái "● Đang hoạt động" + avatar; bong bóng người dùng (xanh): "Trụ sở tiếp dân xã Trường Lâm ở đâu?" [ĐẶC THÙ MẪU]; bong bóng thử "Fvvgh"; bong bóng bot: "Không thể xử lý yêu cầu lúc này. Vui lòng thử lại sau."; ô nhập "Nhập câu hỏi của bạn" + nút gửi.
 - Nhận xét: sản phẩm mẫu **chưa hoạt động** (chatbot lỗi). Theo yêu cầu: sản phẩm mới chỉ làm **danh sách lĩnh vực → danh sách câu hỏi → câu trả lời có sẵn** + tìm kiếm, không chatbot/AI. Mẫu không có dữ liệu câu hỏi thường gặp nào để chép → bộ câu hỏi seed do Thinklabs soạn mới (không phải "dữ liệu chép từ mẫu").
 
 ## 4. Dịch vụ hành chính

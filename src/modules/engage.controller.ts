@@ -186,7 +186,7 @@ export class BroadcastsController {
     return {
       totalCitizens,
       note: 'Thông báo hiển thị trong mục Thông báo của Mini App. Chưa gửi qua Zalo OA/ZNS (chưa tích hợp).',
-      items: rows.map((b) => ({ id: b.id, title: b.title, content: b.content, target: b.targetHamletId ? `TDP ${hn[b.targetHamletId] ?? ''}` : 'Toàn phường', targetHamletId: b.targetHamletId, status: b.status, scheduledAt: b.scheduledAt, sentAt: b.sentAt, recipients: b.recipientCount, opened: b._count.reads, createdAt: b.createdAt })),
+      items: rows.map((b) => ({ id: b.id, title: b.title, content: b.content, target: b.targetHamletId ? `TDP ${hn[b.targetHamletId] ?? ''}` : 'Toàn xã', targetHamletId: b.targetHamletId, status: b.status, scheduledAt: b.scheduledAt, sentAt: b.sentAt, recipients: b.recipientCount, opened: b._count.reads, createdAt: b.createdAt })),
     };
   }
   @Post()

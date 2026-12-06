@@ -297,6 +297,8 @@ model Citizen {
   nationalIdEnc      String     @default("")
   nationalIdLast4    String     @default("")
   address            String     @default("")
+  /// Ngày sinh (chỉ lấy ngày)
+  birthDate          DateTime?  @db.Date
   consentAt          DateTime?
   profileCompletedAt DateTime?
   createdAt          DateTime   @default(now())
@@ -463,7 +465,7 @@ model GeocodeCache {
   createdAt   DateTime @default(now())
 }
 
-// ================= Hạc Thành Số: mô-đun mới =================
+// ================= Trường Lâm Số: mô-đun mới =================
 
 /// Khóa bật/tắt tính năng (Feature Toggle). Registry nằm ở shared/features.ts
 model FeatureFlag {

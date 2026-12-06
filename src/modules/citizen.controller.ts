@@ -32,6 +32,7 @@ export class CitizenController {
     const unseen = await this.prisma.feedback.count({ where: { citizenId: id, status: 'REPLIED', citizenSeenAt: null } });
     return {
       id: c.id, zaloName: c.zaloName, fullName: c.fullName, phone: c.phone, nationalIdMasked: maskNationalId(c.nationalIdLast4), address: c.address,
+      birthDate: c.birthDate ? c.birthDate.toISOString().slice(0, 10) : null,
       hamletId: c.hamletId, hamletName: c.hamlet?.name ?? null, profileComplete: !!c.profileCompletedAt, unseenReplies: unseen, unreadNotices: await this.unreadNotices(c),
     };
   }
@@ -45,9 +46,8 @@ export class CitizenController {
     return this.view(req.citizen.id);
   }
 
-  /** Hồ sơ cá nhân kèm CCCD: CHỈ dùng khi bật tính năng cũ "citizen_profile_gate". */
+  /** Thông tin cá nhân: họ tên, ngày sinh, địa chỉ, tổ dân phố. Không thu SĐT/CCCD. */
   @Put('profile')
-  @Feature('citizen_profile_gate')
   async profile(@Body() body: unknown, @Req() req: any) {
     const d = parseWith(citizenProfileSchema, body);
     await this.prisma.hamlet.findFirstOrThrow({ where: { id: d.hamletId, enabled: true } });
@@ -55,9 +55,8 @@ export class CitizenController {
     await this.prisma.citizen.update({
       where: { id: req.citizen.id },
       data: {
-        fullName: plain(d.fullName), phone: d.phone, address: plain(d.address), hamletId: d.hamletId,
-        nationalIdEnc: this.crypto.encrypt(d.nationalId), nationalIdLast4: d.nationalId.slice(-4),
-        consentAt: req.citizen.consentAt ?? now, profileCompletedAt: now,
+        fullName: plain(d.fullName), birthDate: new Date(`${d.birthDate}T00:00:00.000Z`), address: plain(d.address), hamletId: d.hamletId,
+        profileCompletedAt: now,
       },
     });
     return this.view(req.citizen.id);
@@ -178,10 +177,11 @@ export class CitizenController {
   @Throttle({ default: { limit: 10, ttl: 600_000 } })
   async sign(@Param('id') id: string, @Body() body: unknown, @Req() req: any) {
     const d = parseWith(pledgeSignSchema, body);
+    if (!req.citizen.profileCompletedAt) throw new BadRequestException({ code: 'PROFILE_INCOMPLETE', message: 'Bạn cần điền thông tin cá nhân trước khi ký cam kết' });
     const t = await this.prisma.pledgeTemplate.findFirst({ where: { id: toId(id), enabled: true } });
     if (!t) throw new NotFoundException({ code: 'NOT_FOUND', message: 'Không tìm thấy mẫu cam kết' });
     const signatureFile = d.signature ? await this.uploads.saveDataUrl(d.signature, 'pledge') : '';
-    await this.prisma.pledgeSignature.create({ data: { templateId: t.id, citizenId: req.citizen.id, name: plain(d.name), address: plain(d.address), phone: d.phone, signatureFile } });
+    await this.prisma.pledgeSignature.create({ data: { templateId: t.id, citizenId: req.citizen.id, name: req.citizen.fullName, address: req.citizen.address, phone: '', signatureFile } });
     return { ok: true };
   }
 
@@ -195,7 +195,7 @@ export class CitizenController {
       where: { status: 'SENT', OR: [{ targetHamletId: null }, ...(c.hamletId ? [{ targetHamletId: c.hamletId }] : [])] },
       orderBy: { sentAt: 'desc' }, take: 50, include: { reads: { where: { citizenId: c.id }, select: { id: true } } },
     });
-    return { items: rows.map((b) => ({ id: b.id, title: b.title, content: b.content, sentAt: b.sentAt, scope: b.targetHamletId ? 'Tổ dân phố' : 'Toàn phường', read: b.reads.length > 0 })) };
+    return { items: rows.map((b) => ({ id: b.id, title: b.title, content: b.content, sentAt: b.sentAt, scope: b.targetHamletId ? 'Tổ dân phố' : 'Toàn xã', read: b.reads.length > 0 })) };
   }
   @Post('notices/:id/read')
   @Feature('broadcast')

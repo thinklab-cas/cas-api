@@ -1,6 +1,6 @@
 [
   {
-    "title": "Lãnh đạo UBND phường",
+    "title": "Lãnh đạo UBND xã",
     "holderName": "",
     "phone": "",
     "description": "Chủ tịch, các Phó Chủ tịch",
@@ -21,7 +21,7 @@
     "sortOrder": 3
   },
   {
-    "title": "Công an phường",
+    "title": "Công an xã",
     "holderName": "",
     "phone": "",
     "description": "Lịch tiếp dân, trực ban",

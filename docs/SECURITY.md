@@ -4,7 +4,7 @@
 | Rủi ro | Biện pháp |
 |---|---|
 | Truy cập trái phép | JWT access 15 phút + refresh xoay vòng (lưu băm); **kiểm soát vai trò ở backend** (guard), JWT người dân và admin tách biệt |
-| Dò mật khẩu | argon2; khóa 15 phút sau 5 lần sai; giới hạn 10 lần/phút/IP ở đăng nhập; đổi mật khẩu bắt buộc ở lần đầu; chính sách mật khẩu ≥10 ký tự |
+| Dò mật khẩu | argon2; khóa 15 phút sau 5 lần sai; giới hạn 10 lần/phút/IP ở đăng nhập; đổi mật khẩu bắt buộc ở lần đầu; chính sách mật khẩu ≥8 ký tự |
 | Giả mạo Zalo | Backend gọi Zalo Graph API xác minh token, **không tin `zaloId` do client gửi**; `ZALO_MOCK` bị chặn khi `NODE_ENV=production` |
 | Gửi phản ánh khi chưa đủ hồ sơ | `ProfileCompleteGuard` ở backend (mã `PROFILE_INCOMPLETE`), áp cả cho tải ảnh |
 | Tải tệp độc hại | Kiểm tra **nội dung** (magic bytes) JPG/PNG/WebP, ≤5MB, tái mã hóa bằng sharp (xóa EXIF/GPS), tên ngẫu nhiên, `X-Content-Type-Options: nosniff`, giới hạn 5 ảnh/phản ánh |

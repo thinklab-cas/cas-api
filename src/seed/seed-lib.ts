@@ -23,8 +23,8 @@ export async function runSeed(prisma: PrismaClient, log: (m: string) => void = c
     create: {
       id: 1, unitType: UNIT_DEFAULTS.unitType, placeName: UNIT_DEFAULTS.placeName, address: UNIT_DEFAULTS.address, hotline: UNIT_DEFAULTS.hotline,
       slogan: UNIT_DEFAULTS.slogan, primaryColor: UNIT_DEFAULTS.primaryColor, workingHours: UNIT_DEFAULTS.workingHours, logoUrl: '/assets/placeholder/logo.svg',
-      addressIntro: 'UBND phường Hạc Thành được thành lập từ 01/7/2025 trên cơ sở sắp xếp các phường trung tâm thành phố Thanh Hóa cũ; là trung tâm hành chính, kinh tế của tỉnh. [Nội dung cần xác nhận]',
-      facts: { population: '197.142', area: '24,63 km²', areaCount: '12', policePoints: '4', intro: 'Nguồn: báo chí sau sắp xếp ĐVHC 7/2025 — cần xác nhận số liệu chính thức.' },
+      addressIntro: 'UBND xã Trường Lâm. [Nội dung giới thiệu cần cập nhật]',
+      facts: { population: '', area: '', areaCount: '', policePoints: '', intro: '[Số liệu cần cập nhật]' },
       privacy: { anonymousAllowed: true, maskPhone: true, logViews: true, retentionEnabled: false, retentionMonths: 24 },
       mapCenterLat: UNIT_DEFAULTS.mapCenter.lat, mapCenterLng: UNIT_DEFAULTS.mapCenter.lng, mapZoom: UNIT_DEFAULTS.mapCenter.zoom,
     },
@@ -41,8 +41,8 @@ export async function runSeed(prisma: PrismaClient, log: (m: string) => void = c
     const rd = await prisma.roleDef.findUnique({ where: { key } });
     if (rd) await prisma.adminUser.updateMany({ where: { role: legacy as any, roleDefId: null }, data: { roleDefId: rd.id } });
   }
-  // Nhãn mặc định cũ (chưa bị admin sửa) → nhãn mới của Hạc Thành Số
-  for (const [key, oldLabel, label, description] of [['services', 'Dịch vụ hành chính', 'Thủ tục hành chính', 'Tra cứu, nộp hồ sơ'], ['portal', 'Cổng thông tin số', 'Giới thiệu phường', 'Bộ máy, liên hệ'], ['assistant', 'Trợ lý ảo CAND', 'Trợ lý ảo', 'Hỏi đáp thường gặp'], ['feedback', 'Phản ánh góp ý', 'Phản ánh – kiến nghị', 'Gửi phản ánh tới UBND phường']])
+  // Nhãn mặc định cũ (chưa bị admin sửa) → nhãn mới của Trường Lâm Số
+  for (const [key, oldLabel, label, description] of [['services', 'Dịch vụ hành chính', 'Thủ tục hành chính', 'Tra cứu, nộp hồ sơ'], ['portal', 'Cổng thông tin số', 'Giới thiệu xã', 'Bộ máy, liên hệ'], ['assistant', 'Trợ lý ảo CAND', 'Trợ lý ảo', 'Hỏi đáp thường gặp'], ['feedback', 'Phản ánh góp ý', 'Phản ánh – kiến nghị', 'Gửi phản ánh tới UBND xã']])
     await prisma.homeMenuItem.updateMany({ where: { key, label: oldLabel }, data: { label, description } });
   for (const d of load<any[]>('departments')) await prisma.department.upsert({ where: { name: d.name }, update: {}, create: d });
 
@@ -115,7 +115,7 @@ export async function runSeed(prisma: PrismaClient, log: (m: string) => void = c
     });
   }
 
-  // --- Nội dung mới của Hạc Thành Số
+  // --- Nội dung mới của Trường Lâm Số
   for (const h of load<any[]>('hotlines'))
     await ensure(() => prisma.hotline.findFirst({ where: { name: h.name } }), () => prisma.hotline.create({ data: h }));
   for (const d of load<any[]>('legal-docs'))

@@ -1,4 +1,4 @@
-# 02 — Báo cáo cập nhật theo bộ HTML pitching "Hạc Thành Số"
+# 02 — Báo cáo cập nhật theo bộ HTML pitching "Trường Lâm Số"
 
 > Căn cứ: `Update/hac-thanh-webadmin.html`, `Update/hac-thanh-miniapp.html` và bảng đối chiếu `01_Mapping_HTML_vs_Source.md`. Ngày: 03/12/2026.
 > Nguyên tắc báo cáo: chỉ ghi **PASS** những gì đã chạy thật; mục nào chưa làm hoặc chưa kiểm được ghi rõ ở mục F và H.
@@ -68,7 +68,7 @@ Lỗi đã xử lý trong quá trình: thiếu cột ở model `AdminService` (p
 Biến môi trường: không bắt buộc biến mới (tùy chọn `GEOCODER_PHOTON_URL`). Mini App: `VITE_API_BASE` bắt buộc khi build thật.
 
 ## H. Giả định và rủi ro còn mở (cần khách hàng/BA xác nhận)
-1. **Pitching đổi trọng tâm sang UBND phường** (không còn "Công an xã"): tên đơn vị mặc định "UBND phường Hạc Thành"; Cảnh sát khu vực và Công an giữ như một nhánh (HTML vẫn có). Địa chỉ/SĐT/địa điểm tiếp dân Công an lấy từ HTML và đánh dấu *cần xác nhận*.
+1. **Pitching đổi trọng tâm sang UBND phường** (không còn "Công an xã"): tên đơn vị mặc định "UBND xã Trường Lâm"; Cảnh sát khu vực và Công an giữ như một nhánh (HTML vẫn có). Địa chỉ/SĐT/địa điểm tiếp dân Công an lấy từ HTML và đánh dấu *cần xác nhận*.
 2. Ma trận quyền mặc định của 6 vai trò theo HTML là **do tôi suy luận** (HTML chỉ minh họa ma trận của "Lãnh đạo UBND") — cần chốt với khách hàng.
 3. Cảnh sát khu vực vẫn có màn quản trị (HTML admin không có) vì Mini App cần dữ liệu; có thể tắt bằng Feature Toggle.
 4. **Chưa làm:** gửi thông báo qua Zalo OA/ZNS, đồng bộ Cổng DVC, ranh giới GIS của tổ, gán số nhà từng hộ, video phản ánh, xuất Word, job xóa dữ liệu 24 tháng (chỉ có công tắc). Các chỗ này có ghi chú trên giao diện.
