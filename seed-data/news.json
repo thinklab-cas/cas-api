@@ -22,9 +22,9 @@
       "category": "Trật tự đô thị",
       "title": "Ra quân cao điểm thiết lập trật tự đô thị, vỉa hè trên các tuyến phố chính",
       "slug": "ra-quan-trat-tu-do-thi",
-      "summary": "UBND xã ra quân lập lại trật tự vỉa hè, lòng đường (nội dung mẫu).",
-      "contentHtml": "<p>[Nội dung mẫu — biên tập viên thay bằng tin thật.]</p>",
-      "coverUrl": "",
+      "summary": "UBND xã ra quân lập lại trật tự vỉa hè, lòng đường trên các tuyến phố chính.",
+      "contentHtml": "<p>Sáng nay, UBND xã phối hợp lực lượng Công an, Dân quân và các tổ dân phố đồng loạt ra quân lập lại trật tự vỉa hè, lòng đường trên các tuyến phố chính trong địa bàn.</p><img src=\"/assets/demo/mock-road.jpg\" alt=\"Lực lượng chức năng ra quân trên tuyến phố\"><h3>Nội dung trọng tâm</h3><ul><li>Nhắc nhở hộ kinh doanh không lấn chiếm vỉa hè, lòng đường.</li><li>Xử lý phương tiện dừng đỗ sai quy định.</li><li>Vận động người dân cam kết giữ gìn trật tự đô thị.</li></ul><p>Người dân phát hiện điểm mất trật tự có thể gửi phản ánh ngay trên ứng dụng để được tiếp nhận và xử lý.</p><p><em>Nội dung mẫu để minh họa giao diện — biên tập viên thay bằng tin thật.</em></p>",
+      "coverUrl": "/assets/demo/mock-road.jpg",
       "daysAgo": 5,
       "isPinned": true
     },
@@ -32,9 +32,9 @@
       "category": "Chuyển đổi số",
       "title": "Hướng dẫn người dân dùng VNeID, dịch vụ công trực tuyến tại tổ dân phố",
       "slug": "huong-dan-vneid-dich-vu-cong",
-      "summary": "Hướng dẫn sử dụng VNeID và dịch vụ công (nội dung mẫu).",
-      "contentHtml": "<p>[Nội dung mẫu.]</p>",
-      "coverUrl": "",
+      "summary": "Tổ công nghệ số cộng đồng hướng dẫn cài đặt VNeID và nộp hồ sơ trực tuyến tại nhà văn hóa.",
+      "contentHtml": "<p>Tổ công nghệ số cộng đồng đã tổ chức buổi hướng dẫn trực tiếp tại nhà văn hóa các tổ dân phố, giúp người dân cài đặt và sử dụng VNeID, nộp hồ sơ dịch vụ công trực tuyến.</p><img src=\"/assets/demo/mock-phone.jpg\" alt=\"Hướng dẫn người dân cài đặt VNeID\"><h3>Các bước cơ bản</h3><ol><li>Cài đặt ứng dụng VNeID từ cửa hàng ứng dụng.</li><li>Đăng ký tài khoản định danh điện tử mức 2.</li><li>Đăng nhập cổng dịch vụ công để nộp hồ sơ.</li></ol><p>Người dân cần hỗ trợ có thể đến Bộ phận tiếp công dân của xã trong giờ hành chính.</p><p><em>Nội dung mẫu để minh họa giao diện — biên tập viên thay bằng tin thật.</em></p>",
+      "coverUrl": "/assets/demo/mock-phone.jpg",
       "daysAgo": 3,
       "isPinned": false
     },
@@ -42,20 +42,60 @@
       "category": "An ninh trật tự",
       "title": "Cảnh báo thủ đoạn giả danh cơ quan nhà nước gọi điện yêu cầu cài ứng dụng",
       "slug": "canh-bao-gia-danh-co-quan-nha-nuoc",
-      "summary": "Cảnh giác với cuộc gọi giả danh yêu cầu cài ứng dụng lạ (nội dung mẫu).",
-      "contentHtml": "<p>[Nội dung mẫu.]</p>",
-      "coverUrl": "",
+      "summary": "Công an xã cảnh báo thủ đoạn mạo danh cán bộ, yêu cầu cài ứng dụng lạ để chiếm đoạt tài sản.",
+      "contentHtml": "<p>Thời gian gần đây xuất hiện các đối tượng giả danh cán bộ cơ quan nhà nước gọi điện, yêu cầu người dân cài đặt ứng dụng lạ hoặc cung cấp mã OTP để chiếm đoạt tài sản.</p><img src=\"/assets/demo/mock-shield.jpg\" alt=\"Cảnh báo lừa đảo qua điện thoại\"><h3>Người dân cần nhớ</h3><ul><li>Cơ quan nhà nước không yêu cầu chuyển tiền hay cung cấp mã OTP qua điện thoại.</li><li>Không bấm vào đường link lạ, không cài ứng dụng ngoài cửa hàng chính thức.</li><li>Gặp trường hợp nghi ngờ, gọi ngay đường dây nóng của Công an xã.</li></ul><p><em>Nội dung mẫu để minh họa giao diện — biên tập viên thay bằng tin thật.</em></p>",
+      "coverUrl": "/assets/demo/mock-shield.jpg",
       "daysAgo": 2,
       "isPinned": false
     },
     {
       "category": "Môi trường",
-      "title": "Lịch thu gom rác và tổng vệ sinh môi trường cuối tuần theo khu vực",
+      "title": "Lịch thu gom rác và tổng vệ sinh khu dân cư tuần này",
       "slug": "lich-thu-gom-rac-tong-ve-sinh",
-      "summary": "Lịch thu gom rác và tổng vệ sinh (nội dung mẫu).",
-      "contentHtml": "<p>[Nội dung mẫu.]</p>",
-      "coverUrl": "",
+      "summary": "Thông báo lịch thu gom rác và kế hoạch tổng vệ sinh tại các tổ dân phố.",
+      "contentHtml": "<p>UBND xã thông báo lịch thu gom rác sinh hoạt và kế hoạch tổng vệ sinh khu dân cư trong tuần.</p><img src=\"/assets/demo/mock-leaf.jpg\" alt=\"Tổng vệ sinh khu dân cư\"><p>Đề nghị các hộ dân để rác đúng giờ, đúng nơi quy định và tham gia tổng vệ sinh cùng tổ dân phố vào sáng Chủ nhật.</p><p><em>Nội dung mẫu để minh họa giao diện — biên tập viên thay bằng tin thật.</em></p>",
+      "coverUrl": "/assets/demo/mock-leaf.jpg",
       "daysAgo": 1,
+      "isPinned": false
+    },
+    {
+      "category": "An ninh trật tự",
+      "title": "Tuyên truyền phòng cháy chữa cháy đến từng hộ gia đình",
+      "slug": "tuyen-truyen-pccc-ho-gia-dinh",
+      "summary": "Công an xã tuyên truyền kỹ năng phòng cháy, chữa cháy và thoát hiểm cho hộ gia đình, khu nhà trọ.",
+      "contentHtml": "<p>Công an xã phối hợp các tổ dân phố tuyên truyền kiến thức phòng cháy chữa cháy, hướng dẫn kỹ năng thoát hiểm đến từng hộ gia đình và khu nhà trọ.</p><img src=\"/assets/demo/mock-flame.jpg\" alt=\"Tuyên truyền phòng cháy chữa cháy\"><h3>Khuyến cáo</h3><ul><li>Kiểm tra định kỳ hệ thống điện, bình gas.</li><li>Không để vật cản lối thoát hiểm.</li><li>Gọi 114 ngay khi phát hiện cháy.</li></ul><p><em>Nội dung mẫu để minh họa giao diện — biên tập viên thay bằng tin thật.</em></p>",
+      "coverUrl": "/assets/demo/mock-flame.jpg",
+      "daysAgo": 7,
+      "isPinned": false
+    },
+    {
+      "category": "An ninh trật tự",
+      "title": "Họp dân tổ dân phố thông qua phương án bảo đảm an ninh trật tự năm nay",
+      "slug": "hop-dan-to-dan-pho-an-ninh",
+      "summary": "Các tổ dân phố họp dân, lấy ý kiến về phương án bảo đảm an ninh trật tự tại khu dân cư.",
+      "contentHtml": "<p>Các tổ dân phố đồng loạt tổ chức họp dân để thông qua phương án bảo đảm an ninh trật tự và lấy ý kiến đóng góp của bà con.</p><img src=\"/assets/demo/mock-community.jpg\" alt=\"Họp dân tại nhà văn hóa tổ dân phố\"><p>Nhiều ý kiến tập trung vào việc lắp thêm camera, chiếu sáng ngõ hẻm và duy trì tổ liên gia tự quản.</p><p><em>Nội dung mẫu để minh họa giao diện — biên tập viên thay bằng tin thật.</em></p>",
+      "coverUrl": "/assets/demo/mock-community.jpg",
+      "daysAgo": 9,
+      "isPinned": false
+    },
+    {
+      "category": "Chuyển đổi số",
+      "title": "Bộ phận tiếp công dân nhận hồ sơ cả sáng thứ Bảy",
+      "slug": "tiep-cong-dan-sang-thu-bay",
+      "summary": "Từ tháng này, Bộ phận tiếp công dân làm việc thêm sáng thứ Bảy để phục vụ người dân.",
+      "contentHtml": "<p>Để thuận tiện cho người dân, Bộ phận tiếp công dân của xã tiếp nhận hồ sơ thêm vào sáng thứ Bảy hằng tuần.</p><img src=\"/assets/demo/mock-building.jpg\" alt=\"Trụ sở UBND xã\"><p>Người dân có thể đặt lịch hẹn trước trên ứng dụng để được phục vụ nhanh hơn.</p><p><em>Nội dung mẫu để minh họa giao diện — biên tập viên thay bằng tin thật.</em></p>",
+      "coverUrl": "/assets/demo/mock-building.jpg",
+      "daysAgo": 11,
+      "isPinned": false
+    },
+    {
+      "category": "Chuyển đổi số",
+      "title": "Ký cam kết trực tuyến: đọc nội dung và ký ngay trên điện thoại",
+      "slug": "ky-cam-ket-truc-tuyen",
+      "summary": "Người dân có thể đọc nội dung cam kết và ký ngay trên ứng dụng, không cần đến trụ sở.",
+      "contentHtml": "<p>Từ nay, người dân có thể đọc toàn bộ nội dung bản cam kết ngay trên ứng dụng và ký xác nhận bằng chữ ký tay trên màn hình điện thoại.</p><img src=\"/assets/demo/mock-document.jpg\" alt=\"Ký cam kết trực tuyến\"><ol><li>Mở mục Cam kết trên trang chủ.</li><li>Chọn bản cam kết và đọc nội dung.</li><li>Ký tên và bấm Xác nhận.</li></ol><p><em>Nội dung mẫu để minh họa giao diện — biên tập viên thay bằng tin thật.</em></p>",
+      "coverUrl": "/assets/demo/mock-document.jpg",
+      "daysAgo": 12,
       "isPinned": false
     }
   ]

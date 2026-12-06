@@ -35,10 +35,45 @@
     "sortOrder": 5
   },
   {
+    "name": "Giao thông",
+    "color": "#E8590C",
+    "slaDays": 3,
+    "isPolice": false,
+    "sortOrder": 6
+  },
+  {
+    "name": "Điện chiếu sáng công cộng",
+    "color": "#F08C00",
+    "slaDays": 3,
+    "isPolice": false,
+    "sortOrder": 7
+  },
+  {
+    "name": "Cấp thoát nước",
+    "color": "#1098AD",
+    "slaDays": 3,
+    "isPolice": false,
+    "sortOrder": 8
+  },
+  {
+    "name": "Y tế – Giáo dục",
+    "color": "#D6336C",
+    "slaDays": 5,
+    "isPolice": false,
+    "sortOrder": 9
+  },
+  {
+    "name": "Chính sách xã hội",
+    "color": "#0CA678",
+    "slaDays": 5,
+    "isPolice": false,
+    "sortOrder": 10
+  },
+  {
     "name": "Khác",
     "color": "#8a8f98",
     "slaDays": 5,
     "isPolice": false,
-    "sortOrder": 6
+    "sortOrder": 99
   }
 ]

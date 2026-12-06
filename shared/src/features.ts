@@ -51,7 +51,7 @@ export const FEATURES: FeatureDef[] = [
   F('hotlines', 'Đường dây nóng', 'Số điện thoại trực ban và khẩn cấp', 'An ninh trật tự', ['admin', 'api', 'mini']),
   F('legal', 'Phổ biến pháp luật', 'Văn bản, cảnh báo, hướng dẫn', 'An ninh trật tự', ['admin', 'api', 'mini']),
   // ----- Khám phá
-  F('culture', 'Văn hóa – Du lịch', 'Di tích, công viên, lễ hội, sự kiện', 'Khám phá Trường Lâm', ['admin', 'api', 'mini']),
+  F('culture', 'Văn hóa – Du lịch', 'Di tích, công viên, lễ hội, sự kiện', 'Khám phá Trường Lâm', ['admin', 'api', 'mini'], { defaultState: 'HIDDEN' }),
   // ----- Địa bàn & tổ chức
   F('hamlets', 'Tổ dân phố', 'Danh sách tổ, tổ trưởng, CSKV phụ trách, số hộ', 'Địa bàn & tổ chức', ['admin', 'api', 'mini']),
   F('map', 'Bản đồ khu vực', 'Bản đồ điểm phản ánh theo lĩnh vực', 'Địa bàn & tổ chức', ['admin', 'api']),

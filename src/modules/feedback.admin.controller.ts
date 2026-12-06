@@ -130,7 +130,7 @@ export class FeedbackAdminController {
     // Ẩn danh: không trả bất kỳ thông tin định danh nào. CCCD KHÔNG bao giờ trả đầy đủ (chỉ 4 số cuối nếu bản cũ đã thu).
     const submitter = f.isAnonymous
       ? { anonymous: true, hamlet: f.hamlet?.name ?? '' }
-      : { anonymous: false, fullName: name, phone: seePhone ? phone : maskPhone(phone), phoneMasked: !seePhone && !!phone, address: f.citizen.address, hamlet: f.hamlet?.name ?? '', nationalId: maskNationalId(f.citizen.nationalIdLast4) };
+      : { anonymous: false, fullName: name, phone: seePhone ? phone : maskPhone(phone), phoneMasked: !seePhone && !!phone, address: f.citizen.address, birthDate: f.citizen.birthDate ? f.citizen.birthDate.toISOString().slice(0, 10) : null, hamlet: f.hamlet?.name ?? '', nationalId: maskNationalId(f.citizen.nationalIdLast4) };
     if (!f.isAnonymous && priv.logViews !== false) await this.audit.log({ userId: req.user.id, username: req.user.username, action: 'VIEW_PII', entity: 'feedbacks', entityId: String(f.id), summary: `Xem chi tiết phản ánh ${f.code}`, ip: req.ip });
     const sla = f.category?.slaDays ?? 5;
     return {

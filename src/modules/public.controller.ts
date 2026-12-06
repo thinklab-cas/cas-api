@@ -155,5 +155,5 @@ export class PublicController {
 
   @Get('pledges')
   @Feature('pledges')
-  async pledges() { return { items: (await this.prisma.pledgeTemplate.findMany(en)).map((p) => ({ id: p.id, title: p.title, audience: p.audience, content: p.content, icon: p.icon })) }; }
+  async pledges() { return { items: (await this.prisma.pledgeTemplate.findMany(en)).map((p) => ({ id: p.id, title: p.title, audience: p.audience, content: p.content, icon: p.icon, fileType: p.fileType, fileName: p.fileName, fileUrl: p.fileUrl, fileHtml: p.fileHtml })) }; }
 }

@@ -109,10 +109,10 @@ export async function runSeed(prisma: PrismaClient, log: (m: string) => void = c
   for (const [i, c] of nw.categories.entries()) catId[c.name] = (await prisma.newsCategory.upsert({ where: { slug: c.slug }, update: {}, create: { name: c.name, slug: c.slug, sortOrder: i + 1 } })).id;
   for (const n of nw.items) {
     const publishAt = new Date(Date.now() - n.daysAgo * 86400_000);
-    await prisma.news.upsert({
-      where: { slug: n.slug }, update: {},
-      create: { title: n.title, slug: n.slug, summary: n.summary, contentHtml: cleanHtml(n.contentHtml), categoryId: catId[n.category], coverUrl: n.coverUrl, status: 'PUBLISHED', publishAt, isPinned: n.isPinned, isMock: true },
-    });
+    const data = { title: n.title, summary: n.summary, contentHtml: cleanHtml(n.contentHtml), categoryId: catId[n.category], coverUrl: n.coverUrl, publishAt, isPinned: n.isPinned };
+    const existing = await prisma.news.findUnique({ where: { slug: n.slug }, select: { isMock: true } });
+    if (!existing) await prisma.news.create({ data: { ...data, slug: n.slug, status: 'PUBLISHED', isMock: true } });
+    else if (existing.isMock) await prisma.news.update({ where: { slug: n.slug }, data });
   }
 
   // --- Nội dung mới của Trường Lâm Số

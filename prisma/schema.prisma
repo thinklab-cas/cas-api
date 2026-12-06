@@ -590,6 +590,11 @@ model PledgeTemplate {
   sortOrder     Int               @default(0)
   enabled       Boolean           @default(true)
   isPlaceholder Boolean           @default(false)
+  /// Tệp cam kết tải lên (pdf | docx); fileHtml = bản HTML chuyển từ docx để đọc trong Mini App
+  fileUrl       String            @default("")
+  fileName      String            @default("")
+  fileType      String            @default("")
+  fileHtml      String            @default("")
   signatures    PledgeSignature[]
 }
 

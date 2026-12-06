@@ -88,6 +88,7 @@ export class CitizenController {
     const s = await this.settings.get();
     const priv: any = s.privacy ?? {};
     if (priv.anonymousAllowed === false && d.isAnonymous) throw new BadRequestException({ code: 'ANON_NOT_ALLOWED', message: 'Đơn vị không cho phép gửi phản ánh ẩn danh' });
+    if (!d.isAnonymous && !req.citizen.profileCompletedAt) throw new BadRequestException({ code: 'PROFILE_INCOMPLETE', message: 'Bạn cần điền thông tin cá nhân để gửi kèm thông tin, hoặc chọn gửi ẩn danh' });
     const cat = d.categoryId ? await this.prisma.feedbackCategory.findFirstOrThrow({ where: { id: d.categoryId, enabled: true } }) : null;
     const ups = d.uploadIds.length ? await this.prisma.upload.findMany({ where: { id: { in: d.uploadIds }, kind: 'feedback', attachments: { none: {} } } }) : [];
     if (ups.length !== d.uploadIds.length) throw new NotFoundException({ code: 'UPLOAD_INVALID', message: 'Một số ảnh đính kèm không hợp lệ, vui lòng chọn lại' });
@@ -102,7 +103,8 @@ export class CitizenController {
           data: {
             code, citizenId: req.citizen.id, hamletId, title: plain(d.title), categoryId: cat?.id ?? null, content: plain(d.content),
             location: plain(d.location), lat: d.lat ?? null, lng: d.lng ?? null, isAnonymous: d.isAnonymous,
-            contactName: d.isAnonymous ? '' : plain(d.contactName), contactPhone: d.isAnonymous ? '' : d.contactPhone,
+            // Ẩn danh: admin không thấy danh tính, nhưng citizenId (→ zaloId) vẫn được lưu để truy vết khi cần.
+            contactName: d.isAnonymous ? '' : req.citizen.fullName, contactPhone: '',
             dueAt: addDays(now, cat?.slaDays ?? 5),
             attachments: { create: ups.map((u) => ({ uploadId: u.id })) },
             events: { create: [{ type: 'created', note: 'Người dân gửi phản ánh qua Mini App', byName: d.isAnonymous ? 'Ẩn danh' : (d.contactName || 'Người dân') }] },

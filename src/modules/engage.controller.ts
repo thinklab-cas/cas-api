@@ -1,12 +1,17 @@
 import { BadRequestException, Body, Controller, Delete, ForbiddenException, Get, NotFoundException, Param, Patch, Post, Put, Query, Req, Res, UploadedFile, UseGuards, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { randomBytes } from 'crypto';
+import { promises as fs } from 'fs';
+import * as path from 'path';
+import * as mammoth from 'mammoth';
 import { broadcastSchema, questionAnswerSchema, taskSchema } from '@cas/shared';
 import * as ExcelJS from 'exceljs';
 import { AuditService } from '../common/audit.service';
+import { AppConfig } from '../common/config';
 import { publishDueBroadcasts } from '../common/broadcast';
 import { AdminGuard, Can } from '../common/guards';
 import { PrismaService } from '../common/prisma.service';
-import { plain } from '../common/sanitize';
+import { cleanHtml, plain } from '../common/sanitize';
 import { maskPhone, fmtVN } from '../common/sla';
 import { pageParams, parseWith, toId } from '../common/zod';
 
@@ -149,15 +154,63 @@ export class RatingsController {
 }
 
 // ====================== CAM KẾT ======================
+const DOC_MAX_BYTES = 10 * 1024 * 1024;
 @Controller('admin/pledges')
 @UseGuards(AdminGuard)
 @Can('pledges', 'view')
 export class PledgesAdminController {
-  constructor(private prisma: PrismaService, private audit: AuditService) {}
+  constructor(private prisma: PrismaService, private audit: AuditService, private cfg: AppConfig) {}
+  private async removeFile(url: string) {
+    if (!url.startsWith('/uploads/')) return;
+    await fs.unlink(path.join(this.cfg.uploadDir, path.basename(url))).catch(() => undefined);
+  }
+  /** Tải lên bản cam kết dạng PDF hoặc Word (.docx). Định dạng nhận diện bằng nội dung tệp, không tin đuôi tệp. */
+  @Post(':id/document')
+  @Can('pledges', 'edit')
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: DOC_MAX_BYTES, files: 1 } }))
+  async uploadDocument(@Param('id') id: string, @UploadedFile() file: Express.Multer.File | undefined, @Req() req: any) {
+    const t = await this.prisma.pledgeTemplate.findUnique({ where: { id: toId(id) } });
+    if (!t) throw new NotFoundException({ code: 'NOT_FOUND', message: 'Không tìm thấy mẫu cam kết' });
+    if (!file?.buffer?.length) throw new BadRequestException({ code: 'NO_FILE', message: 'Chưa chọn tệp' });
+    const b = file.buffer;
+    const isPdf = b.subarray(0, 5).toString('ascii') === '%PDF-';
+    const isZip = b.length > 4 && b[0] === 0x50 && b[1] === 0x4b && b[2] === 0x03 && b[3] === 0x04;
+    if (!isPdf && !isZip) throw new BadRequestException({ code: 'BAD_FILE_TYPE', message: 'Chỉ nhận tệp PDF hoặc Word (.docx)' });
+    let fileHtml = '';
+    if (!isPdf) {
+      try {
+        const r = await mammoth.convertToHtml({ buffer: b }, { convertImage: mammoth.images.imgElement(async () => ({ src: '' })) });
+        fileHtml = cleanHtml(r.value.replace(/<img[^>]*>/g, ''));
+      } catch {
+        throw new BadRequestException({ code: 'BAD_FILE_TYPE', message: 'Không đọc được tệp Word. Hãy dùng định dạng .docx (không phải .doc)' });
+      }
+      if (!fileHtml.trim()) throw new BadRequestException({ code: 'EMPTY_DOC', message: 'Tệp Word không có nội dung chữ để hiển thị' });
+    }
+    const fileType = isPdf ? 'pdf' : 'docx';
+    const stored = `${randomBytes(16).toString('hex')}.${fileType}`;
+    await fs.mkdir(this.cfg.uploadDir, { recursive: true });
+    await fs.writeFile(path.join(this.cfg.uploadDir, stored), b, { mode: 0o644 });
+    const original = plain(Buffer.from(file.originalname, 'latin1').toString('utf8')).slice(0, 200) || `cam-ket.${fileType}`;
+    await this.removeFile(t.fileUrl);
+    await this.prisma.pledgeTemplate.update({ where: { id: t.id }, data: { fileUrl: `/uploads/${stored}`, fileName: original, fileType, fileHtml } });
+    await this.audit.log({ userId: req.user.id, username: req.user.username, action: 'UPLOAD', entity: 'pledges', entityId: String(t.id), summary: `Tải tệp cam kết ${original}`, ip: req.ip });
+    return { fileUrl: `/uploads/${stored}`, fileName: original, fileType };
+  }
+  @Delete(':id/document')
+  @Can('pledges', 'edit')
+  async removeDocument(@Param('id') id: string, @Req() req: any) {
+    const t = await this.prisma.pledgeTemplate.findUnique({ where: { id: toId(id) } });
+    if (!t) throw new NotFoundException({ code: 'NOT_FOUND', message: 'Không tìm thấy mẫu cam kết' });
+    await this.removeFile(t.fileUrl);
+    await this.prisma.pledgeTemplate.update({ where: { id: t.id }, data: { fileUrl: '', fileName: '', fileType: '', fileHtml: '' } });
+    await this.audit.log({ userId: req.user.id, username: req.user.username, action: 'DELETE', entity: 'pledges', entityId: String(t.id), summary: 'Gỡ tệp cam kết', ip: req.ip });
+    return { ok: true };
+  }
+
   @Get('summary')
   async summary() {
     const rows = await this.prisma.pledgeTemplate.findMany({ orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }], include: { _count: { select: { signatures: true } } } });
-    return { items: rows.map((p) => ({ id: p.id, title: p.title, audience: p.audience, icon: p.icon, enabled: p.enabled, signed: p._count.signatures })) };
+    return { items: rows.map((p) => ({ id: p.id, title: p.title, audience: p.audience, icon: p.icon, enabled: p.enabled, signed: p._count.signatures, fileName: p.fileName, fileType: p.fileType })) };
   }
   /** Danh sách bản ký có thông tin cá nhân → cần quyền Xuất dữ liệu và được ghi nhật ký. */
   @Get(':id/signatures')
